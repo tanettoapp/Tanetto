@@ -59,7 +59,7 @@ T = {
                     "The golden season path and a new collection every month",
                     "2 streak shields and a Tanì gift every month, plus a monthly report", "No ads at all"],
     "why_title": "Why Tanetto is different",
-    "why_intro": "Tanetto is a habit tracker with a little friend who travels and sends postcards. The habits are yours, not your companion's: it doesn't need rescuing, and a missed day is just a missed day.",
+    "why_intro": "Tanetto is a habit tracker with a little companion who travels and sends you postcards. You look after your own small goals at your own pace, and a missed day is just a missed day.",
     "why_diff_title": "What Tanetto does its own way",
     "why_diff": ["Your companion travels to real places and brings back postcards from London, New York, the Grand Canyon and more",
                    "Seven soft 3D companions to choose from, three of them free: a sprout, an otter and a firefly",
