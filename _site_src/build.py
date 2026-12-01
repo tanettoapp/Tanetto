@@ -228,12 +228,12 @@ def page(code, root=False):
         s = e(s)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
         return s.replace("{web}", f'<a href="{APP}" data-ev="web-faq">{e(t["web_link_short"])}</a>').replace(
-            "{finch}", f'<a href="#finch">{e(t["finch_link"])}</a>').replace("{mail}", '<a href="mailto:tanettoapp@gmail.com">tanettoapp@gmail.com</a>')
+            "{why}", f'<a href="#why">{e(t["why_link"])}</a>').replace("{mail}", '<a href="mailto:tanettoapp@gmail.com">tanettoapp@gmail.com</a>')
 
     caps = CAPS[code]
     cap = lambda i: " ".join(caps[i]).replace(" ,", ",")  # noqa: E731
     shots = [f"{BASE}site/img/{code}/s{n}-600.webp" for n in range(1, 9)]
-    faq_ld = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\*\*|\{(web|finch|mail)\}", lambda m: {"{web}": t["web_link_short"] + " (" + BASE + APP + ")", "{finch}": t["finch_link"], "{mail}": "tanettoapp@gmail.com"}.get(m.group(0), ""), a)}} for q, a in t["faq"]]
+    faq_ld = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\*\*|\{(web|why|mail)\}", lambda m: {"{web}": t["web_link_short"] + " (" + BASE + APP + ")", "{why}": t["why_link"], "{mail}": "tanettoapp@gmail.com"}.get(m.group(0), ""), a)}} for q, a in t["faq"]]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "MobileApplication", "@id": canon + "#app", "name": "Tanetto", "alternateName": t["store_title"],
          "description": t["meta_desc"], "operatingSystem": "Android 7.0+", "applicationCategory": "HealthApplication",
@@ -318,11 +318,11 @@ def page(code, root=False):
     # plus
     b.append(f'<section class="sec wrap" aria-labelledby="plus-t"><div class="clay plusbox"><div><p class="eyebrow gold">{D(t["plus_eyebrow"])}</p><h2 id="plus-t">{D(t["plus_title"])}</h2>'
              f'<p>{e(t["plus_text"])}</p></div><ul class="ticks">' + "".join(f"<li>{icon('star')}<span>{e(p)}</span></li>" for p in t["plus_points"]) + "</ul></div></section>")
-    # finch
-    b.append(f'<section class="sec wrap" id="finch" aria-labelledby="finch-t"><h2 id="finch-t">{D(t["finch_title"])}</h2><p class="sub wide">{e(t["finch_intro"])}</p><div class="two">')
-    b.append(f'<div class="clay vs"><h3>{D(t["finch_diff_title"])}</h3><ul class="ticks">' + "".join(f"<li>{icon('check')}<span>{e(p)}</span></li>" for p in t["finch_diff"]) + "</ul></div>")
-    b.append(f'<div class="clay vs alt"><h3>{D(t["finch_other_title"])}</h3><ul class="ticks">' + "".join(f"<li>{icon('arrow')}<span>{e(p)}</span></li>" for p in t["finch_other"]) + "</ul></div>")
-    b.append(f'</div><p class="small center">{e(t["finch_note"])}</p></section>')
+    # why
+    b.append(f'<section class="sec wrap" id="why" aria-labelledby="why-t"><h2 id="why-t">{D(t["why_title"])}</h2><p class="sub wide">{e(t["why_intro"])}</p><div class="two">')
+    b.append(f'<div class="clay vs"><h3>{D(t["why_diff_title"])}</h3><ul class="ticks">' + "".join(f"<li>{icon('check')}<span>{e(p)}</span></li>" for p in t["why_diff"]) + "</ul></div>")
+    b.append(f'<div class="clay vs alt"><h3>{D(t["why_other_title"])}</h3><ul class="ticks">' + "".join(f"<li>{icon('arrow')}<span>{e(p)}</span></li>" for p in t["why_other"]) + "</ul></div>")
+    b.append(f'</div><p class="small center">{e(t["why_note"])}</p></section>')
     # faq
     b.append(f'<section class="sec wrap narrow" id="faq" aria-labelledby="faq-t"><h2 id="faq-t">{D(t["faq_title"])}</h2><div class="faq">')
     for q, a in t["faq"]:

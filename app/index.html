@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G+b8cPT1cYewaVgJq7YXsqxxagvf1YMBcFBxTZvPWkA=' 'unsafe-eval' https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://tanettoapp-pet.firebaseapp.com https://*.goatcounter.com; frame-src 'self' https://tanettoapp-pet.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WuUJzeOu/d684sRr7Vvy1XR0FobTFwMeAnkLOEooqXA=' 'unsafe-eval' https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://tanettoapp-pet.firebaseapp.com https://*.goatcounter.com; frame-src 'self' https://tanettoapp-pet.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F4EFE6">
 <title>Tanetto — a tiny pet for your self-care habits (free app)</title>
@@ -23900,7 +23900,7 @@ Object.keys(V110_BACKUP).forEach((l) => {
 
 /* =================== 1.0.11 (parte nativa): testi del widget, della scheda "Metti {n} sulla tua Home" e di "Invita un amico" ===================
    14 lingue. Letto dall'app e da tools/legal_page.js (informativa: paragrafo "Invita un amico" prima delle statistiche).
-   Regole: niente pressione (il widget non "si dispera" come quello di Duolingo), niente forme al maschile verso chi usa l'app,
+   Regole: niente pressione (il widget non "si dispera"), niente forme al maschile verso chi usa l'app,
    stessi nomi dell'app per il compagno (パートナー, 친구, 小伙伴, питомец, arkadaş, maatje...).
    w = widget (frasi della fotografia mandata al widget), p = scheda del widget, i = invito, priv = informativa. */
 const N111T = {
@@ -24078,8 +24078,8 @@ Object.keys(V111_TX).forEach((l) => {
 });
 
 /* =================== 1.0.11 (18/11/2026): pubblico dai 13 anni in su, modalita' protetta per chi e' piu' piccolo ===================
-   Decisione del proprietario: su Play Console il pubblico di destinazione e' 13-15, 16-17 e 18+ (non sotto i 13), come Finch
-   ("Our Services are not directed to children who are under the age of 13"). I bambini possono comunque usare l'app: chi indica
+   Decisione del proprietario: su Play Console il pubblico di destinazione e' 13-15, 16-17 e 18+ (non sotto i 13).
+   I bambini possono comunque usare l'app: chi indica
    meno di 13 anni, o preferisce non dirlo (ageKid(), 98zf), la usa in modalita' protetta (98zz_v111_age.js).
    18/11/2026: l'app esce dal programma Families (pubblico 13+): a chi non dice l'eta' i video con premio restano, mai
    personalizzati (ageAds() = "teen", 98zf); l'informativa lo dice e la promessa sui dati vale per chi indica meno di 13 anni.
@@ -32695,7 +32695,7 @@ if (typeof googleIdToken === "function") {
 
 
 /* =================== v18 (1.0.4): trofei "Sentiero della costanza" =================== */
-/* 9 trofei unici legati alla serie di giorni di fila (come su Duolingo), difficili da ottenere:
+/* 9 trofei unici legati alla serie di giorni di fila, difficili da ottenere:
    7, 14, 30, 60, 100, 150, 200, 365, 500 giorni. Crescono come una pianta: dal semino alla quercia secolare.
    Versione "perfetta" (dorata e luccicante) se in tutti quei giorni sono stati fatti TUTTI gli obiettivi,
    senza giorni di riposo e senza scudi. Un trofeo normale puo' diventare perfetto piu' avanti.
@@ -47130,7 +47130,7 @@ render = function (...a) { const r = _renderV110f.apply(this, a); requestAnimati
 window.addEventListener("resize", () => { clearTimeout(window.__v110ft); window.__v110ft = setTimeout(v110Fit, 120); });
 
 /* =================== 7) "Condividi il tuo Germo": la foto anche in formato storia (9:16) ===================
-   Crescita come Finch: chi usa l'app mostra il proprio compagno. Nella finestra "Foto" si sceglie tra la foto (come prima)
+   Crescita spontanea: chi usa l'app mostra il proprio compagno. Nella finestra "Foto" si sceglie tra la foto (come prima)
    e la storia 1080x1920, pronta per TikTok, Instagram e WhatsApp: nome del compagno grande, la stanza com'e' adesso,
    il nome Tanetto. Il testo condiviso porta gia' il link alla scheda di Google Play (shareImage, 97l). Niente dati personali:
    solo il nome scelto per il compagno; tutto avviene sul telefono e si condivide solo se lo si sceglie. I contenuti importanti
@@ -48951,7 +48951,7 @@ render = function (...a) {
    A) WIDGET. L'app manda al widget una "fotografia" del giorno (compagno, nome, obiettivi fatti/da fare, frasi gia' tradotte,
       il giorno dopo gia' pronto per la mezzanotte, fine della gita). Il widget sceglie da solo la parte giusta (WidgetSnap.java).
       Nessun dato personale: niente obiettivi scritti, niente diario.
-   B) "METTI {n} SULLA TUA HOME": scheda con animazione che mostra come si aggiunge (modello Duolingo) e, dove Android lo
+   B) "METTI {n} SULLA TUA HOME": scheda con animazione che mostra come si aggiunge e, dove Android lo
       permette (8.0+), il pulsante che chiede ad Android di aggiungerlo (requestPinAppWidget). Proposta UNA volta sola, mai
       all'avvio: dopo 3 giorni d'uso, dopo un obiettivo fatto, in coda alle altre finestre (nq20). Sempre raggiungibile dal Profilo.
    C) RECENSIONE (Google Play In-App Review): solo nei momenti felici (ritorno dal viaggio, 7 e 30 giorni di fila, livello 5, 10,
