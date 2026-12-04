@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Pobierz z Google Play",
     "cta_note": "Pobieranie za darmo. Android 7.0 lub nowszy.",
     "web_link": "Nie masz Androida? Wypróbuj w przeglądarce", "web_link_short": "otworzyć Tanetto w przeglądarce",
+    "ios_soon": "Wkrótce także na iOS",
     "hero_alt": "Ekran główny Tanetto: Germo w swoim pokoju, plecak w połowie pełny i dzisiejsze cele odhaczone",
     "facts_label": "Tanetto w skrócie",
     "facts": ["7 pupili, 3 za darmo", "Konto nie jest potrzebne", "Reklama tylko, gdy chcesz ją obejrzeć", "Nigdy smutny, nigdy chory"],

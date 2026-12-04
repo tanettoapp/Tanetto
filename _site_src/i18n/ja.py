@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Google Play で手に入れよう",
     "cta_note": "ダウンロード無料。Android 7.0以上。",
     "web_link": "Androidをお持ちでない方はブラウザ版へ", "web_link_short": "ブラウザ版のTanettoを開く",
+    "ios_soon": "iOS版も近日公開",
     "hero_alt": "Tanettoのホーム画面。お部屋のGermo、半分までたまったリュック、達成済みの今日の目標",
     "facts_label": "Tanettoのポイント",
     "facts": ["相棒は7匹、うち3匹は無料", "アカウント登録は不要", "広告は見たいときだけ", "悲しまない、病気にならない"],

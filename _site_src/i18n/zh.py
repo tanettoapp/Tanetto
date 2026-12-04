@@ -10,6 +10,7 @@ T = {
     "badge_alt": "下载应用，请到 Google Play",
     "cta_note": "免费下载，支持 Android 7.0 及以上。",
     "web_link": "没有 Android 或 Google Play？在浏览器里试试", "web_link_short": "在浏览器里打开 Tanetto",
+    "ios_soon": "iOS 版即将推出",
     "hero_alt": "Tanetto 首页：房间里的 Germo、装了一半的背包和已经完成的今日目标",
     "facts_label": "Tanetto 一览",
     "facts": ["7 位小伙伴，3 位免费", "无需注册账号", "想看才有广告", "不会难过，也不会生病"],

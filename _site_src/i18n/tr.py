@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Google Play'den alın",
     "cta_note": "Ücretsiz indir. Android 7.0 ve üzeri.",
     "web_link": "Android'in yok mu? Tarayıcıda dene", "web_link_short": "Tanetto'yu tarayıcıda açabilirsin",
+    "ios_soon": "Yakında iOS'ta da",
     "hero_alt": "Tanetto ana ekranı: Germo odasında, sırt çantası yarı dolu ve bugünün hedefleri işaretlenmiş",
     "facts_label": "Kısaca Tanetto",
     "facts": ["7 dost, 3'ü ücretsiz", "Hesap gerekmez", "Reklam yalnızca izlemek istersen", "Hiç üzülmez, hiç hastalanmaz"],
