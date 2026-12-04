@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Jetzt bei Google Play",
     "cta_note": "Kostenlos herunterladen. Ab Android 7.0.",
     "web_link": "Kein Android? Im Browser ausprobieren", "web_link_short": "Tanetto im Browser öffnen",
+    "ios_soon": "Bald auch für iOS",
     "hero_alt": "Startbildschirm von Tanetto: Germo in seinem Zimmer, der Rucksack halb voll und die Ziele von heute abgehakt",
     "facts_label": "Tanetto auf einen Blick",
     "facts": ["7 Begleiter, 3 davon kostenlos", "Kein Konto nötig", "Werbung nur, wenn du sie sehen willst", "Nie traurig, nie krank"],

@@ -269,7 +269,8 @@ def page(code, root=False):
              f'<span>{D(t["h1a"])}</span> <span class="g">{D(t["h1b"])}</span></h1>'
              f'<p class="lead">{e(t["lead"])}</p><div class="cta">{badge(code, t, "hero")}'
              f'<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div>'
-             f'<p class="web">{icon("phone")}<a href="{APP}" data-ev="web-hero">{e(t["web_link"])}</a></p></div>')
+             f'<p class="web">{icon("phone")}<a href="{APP}" data-ev="web-hero">{e(t["web_link"])}</a></p>'
+             f'<p class="note ios">{e(t["ios_soon"])}</p></div>')
     b.append(f'<div class="hero-art"><div class="blob" aria-hidden="true"></div>'
              f'<img class="phone" src="site/img/{code}/hero-320.webp" srcset="site/img/{code}/hero-320.webp 320w, site/img/{code}/hero-480.webp 480w, site/img/{code}/hero-640.webp 640w" '
              f'sizes="{HERO_SIZES}" width="320" height="678" alt="{e(t["hero_alt"])}" fetchpriority="high">'
@@ -331,7 +332,8 @@ def page(code, root=False):
     # final
     b.append(f'<section class="final wrap" aria-labelledby="fin-t"><img class="scene" src="site/img/scene-1024.webp" srcset="site/img/scene-640.webp 640w, site/img/scene-1024.webp 1024w" sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)" width="1024" height="500" loading="lazy" decoding="async" alt="{e(t["scene_alt"])}">'
              f'<div><div class="clay fin"><h2 id="fin-t">{D(t["final_title"])}</h2><p>{e(t["final_text"])}</p>{badge(code, t, "final")}'
-             f'<p class="web">{icon("phone")}<a href="{APP}" data-ev="web-final">{e(t["web_link"])}</a></p></div></div></section>')
+             f'<p class="web">{icon("phone")}<a href="{APP}" data-ev="web-final">{e(t["web_link"])}</a></p>'
+             f'<p class="note ios">{e(t["ios_soon"])}</p></div></div></section>')
     b.append("</main>")
     # footer
     b.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links">'

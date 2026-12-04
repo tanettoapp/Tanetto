@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Google Play에서 다운로드",
     "cta_note": "무료 다운로드. Android 7.0 이상.",
     "web_link": "Android가 아니라면 브라우저에서 써 보세요", "web_link_short": "브라우저 버전",
+    "ios_soon": "iOS 버전도 곧 출시",
     "hero_alt": "Tanetto 홈 화면: 방 안의 Germo, 반쯤 찬 배낭, 완료한 오늘의 목표",
     "facts_label": "Tanetto 한눈에 보기",
     "facts": ["친구 7마리, 그중 3마리 무료", "계정 없이 사용 가능", "광고는 보고 싶을 때만", "슬퍼하지도 아프지도 않아요"],

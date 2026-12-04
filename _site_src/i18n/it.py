@@ -10,6 +10,7 @@ T = {
     "badge_alt": "Disponibile su Google Play",
     "cta_note": "Gratis da scaricare. Android 7.0 o successivo.",
     "web_link": "Non hai Android? Provala dal browser", "web_link_short": "aprire Tanetto dal browser",
+    "ios_soon": "Presto anche su iOS",
     "hero_alt": "La schermata Home di Tanetto: Germo nella sua stanza, lo zaino pieno a metà e gli obiettivi di oggi spuntati",
     "facts_label": "Tanetto in breve",
     "facts": ["7 compagni, 3 gratis", "Nessun account obbligatorio", "Pubblicità solo se scegli di guardarla", "Mai triste, mai malato"],
