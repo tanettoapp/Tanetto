@@ -11,18 +11,18 @@ CSS = (".week h1{font-size:clamp(2.3rem,8vw,3.8rem)}"
        ".week:lang(ja),.week:lang(ko){--fd:var(--fb);--fdw:700}"
        ".wk-hero{display:grid;gap:10px;justify-items:start;padding-block:14px 8px}"
        ".wk-pets{display:flex;margin:4px 0 0 -8px}.wk-pets img{width:92px;height:92px}.wk-pets img+img{margin-left:-14px}"
-       ".wk{display:grid;gap:14px;margin-top:18px}"
-       ".wk label{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;cursor:pointer;padding:18px 20px;border-radius:24px}"
+       ".week main{overflow-wrap:anywhere}.wk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}"
+       ".wk label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;cursor:pointer;padding:18px 20px;border-radius:24px}"
        ".wk .d{grid-column:1;font-weight:700;font-size:.95rem;color:var(--gi)}.wk .s{grid-column:1;font-family:var(--fd);font-weight:var(--fdw);font-size:1.28rem;line-height:1.25}"
        ".wk .x{grid-column:1;text-wrap:pretty;color:var(--muted);line-height:1.5}"
-       ".wk input{grid-column:2;grid-row:1/4;appearance:none;-webkit-appearance:none;width:48px;height:48px;margin:0;border-radius:16px;background:var(--paper2);box-shadow:inset 0 -3px 0 #0000000d,inset 0 0 0 2px var(--muted);cursor:pointer;display:grid;place-items:center}"
+       ".wk input{grid-column:2;grid-row:1/4;appearance:none;-webkit-appearance:none;width:48px;height:48px;margin:0;border:2px solid transparent;border-radius:16px;background:var(--paper2);box-shadow:inset 0 -3px 0 #0000000d,inset 0 0 0 2px var(--muted);cursor:pointer;display:grid;place-items:center}"
        ".wk input:checked{background:var(--btn);box-shadow:0 3px 0 color-mix(in srgb,var(--btn) 60%,#000)}"
        ".wk input::after{content:\"\";width:11px;height:20px;border:solid var(--paper);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg);opacity:0}.wk input:checked::after{opacity:1}"
        ".wk-end{min-height:64px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center}.wk-end p{margin:0;font-weight:700;font-size:1.1rem}.wk-end p:not(:empty){margin-right:18px}.btn2[hidden]{display:none}"
        ".btn2{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--gs);color:var(--gi);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--edge)}"
        ".week:lang(ko){word-break:keep-all;overflow-wrap:anywhere}.wk-two{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:22px;margin-top:34px}.wk-two h2{font-size:1.5rem}.wk-share{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}.wk-share img{border-radius:18px;box-shadow:0 4px 0 var(--edge);width:180px}"
        "@media (min-width:700px){.wk-share{grid-template-columns:180px minmax(0,1fr)}}"
-       "@media print{.top,.foot,.wk-two,.wk-end,.how{display:none}body{background:#fff}.wk{gap:4px}.wk label{padding:8px 12px;box-shadow:none;border:1px solid #bbb;break-inside:avoid}}")
+       "@media print{.top,.foot,.wk-two,.wk-end,.how,.skip{display:none}body{background:#fff;color:#000;font-size:13px}body::before{display:none}.week h1{font-size:30px;margin-bottom:6px}.week h1 span{display:inline}.wk-hero{padding:0;gap:4px}.wk-pets img{width:58px;height:58px}.wk{gap:6px;margin-top:8px}.wk label{padding:8px 14px;box-shadow:none;border:1px solid #999;border-radius:14px;break-inside:avoid}.wk .s{font-size:17px}.wk input{width:34px;height:34px;background:none!important;box-shadow:inset 0 0 0 2px #555!important}.wk input::after{width:8px;height:15px;border-color:#000!important}.week .center{margin-top:10px}.wk-url{display:block!important}}.wk-url{display:none;font-weight:700;text-align:center;margin:0}")
 
 
 def slug(code, b):
@@ -71,7 +71,7 @@ def page(code, b):
     o.append(f'<div class="wk-two"><section class="clay wk-share" aria-labelledby="sh"><img src="site/img/week/{code}.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="">'
              f'<div><h2 id="sh">{e(x["free_t"])}</h2><p>{e(x["free_p"])}</p><a class="btn2" href="site/img/week/{code}.jpg" download="{me}.jpg" data-ev="week-img">{e(x["img"])}</a></div></section>')
     o.append(f'<section class="clay" aria-labelledby="ap"><h2 id="ap">{e(x["app_t"])}</h2><p>{e(x["app_p"])}</p><div class="cta">{b.badge(code, t, "week")}<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div></section></div>')
-    o.append(f'<p class="small center">{e(x["note"])}</p></main>')
+    o.append(f'<p class="small center">{e(x["note"])}</p><p class="wk-url" aria-hidden="true">tanetto.app/{me}</p></main>')
     o.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links"><li><a href="{home}">Tanetto</a></li>'
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li><li><a href="{b.terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li><li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
