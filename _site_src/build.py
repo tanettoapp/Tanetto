@@ -1,4 +1,4 @@
-"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the press kit, sitemap.xml and robots.txt.
+"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
 The home page (index.html, https://tanetto.app/) is the English page with canonical "/" and a tiny script (site/lang.js)
@@ -59,6 +59,12 @@ _CACHE = {}
 def terms_slug(code):
     """The terms of use page of a language: /terms (English, also for Google Play and the app) and /terms-<slug>."""
     return "terms" if code == "en" else "terms-" + LANGS[code][0]
+
+
+def week_link(code):
+    """Address and name of the free page "7 days, 7 small steps" (week.py)."""
+    import week
+    return week.slug(code, sys.modules[__name__]), week.T[code]["link"]
 
 
 def load(code):
@@ -339,6 +345,7 @@ def page(code, root=False):
     b.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links">'
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li>'
              f'<li><a href="{terms_slug(code)}">{e(t["terms"])}</a></li>'
+             f'<li><a href="{week_link(code)[0]}">{e(week_link(code)[1])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li>'
              f'<li><a href="elimina-account.html">{e(t["delete"])}</a></li>'
              f'<li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
@@ -353,6 +360,7 @@ def page(code, root=False):
 def main():
     font_src = sys.argv[1] if len(sys.argv) > 1 else None
     import terms
+    import week
     for code, (slug, *_r) in LANGS.items():
         html_, disp = page(code)
         thtml, tdisp = terms.page(code, sys.modules[__name__])
@@ -361,6 +369,8 @@ def main():
             f.write(html_)
         with open(os.path.join(ROOT, terms_slug(code) + ".html"), "w", encoding="utf-8") as f:
             f.write(thtml)
+        with open(os.path.join(ROOT, week.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
+            f.write(week.page(code, sys.modules[__name__]))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("en", root=True)[0])
     import press
@@ -377,6 +387,9 @@ def main():
     talts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}terms"/>'
     for c in LANGS:
         sm.append(f"<url><loc>{BASE}{terms_slug(c)}</loc>{talts}</url>")
+    walts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in week.alternates(sys.modules[__name__]))
+    for c in LANGS:
+        sm.append(f"<url><loc>{BASE}{week.slug(c, sys.modules[__name__])}</loc>{walts}</url>")
     for u in (BASE + APP, BASE + "press-kit", BASE + "privacy.html"):
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")
