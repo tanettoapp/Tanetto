@@ -14,14 +14,14 @@ CSS = (".week h1{font-size:clamp(2.3rem,8vw,3.8rem)}"
        ".wk{display:grid;gap:14px;margin-top:18px}"
        ".wk label{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;cursor:pointer;padding:18px 20px;border-radius:24px}"
        ".wk .d{grid-column:1;font-weight:700;font-size:.95rem;color:var(--gi)}.wk .s{grid-column:1;font-family:var(--fd);font-weight:var(--fdw);font-size:1.28rem;line-height:1.25}"
-       ".wk .x{grid-column:1;color:var(--muted);line-height:1.5}"
+       ".wk .x{grid-column:1;text-wrap:pretty;color:var(--muted);line-height:1.5}"
        ".wk input{grid-column:2;grid-row:1/4;appearance:none;-webkit-appearance:none;width:48px;height:48px;margin:0;border-radius:16px;background:var(--paper2);box-shadow:inset 0 -3px 0 #0000000d,inset 0 0 0 2px var(--muted);cursor:pointer;display:grid;place-items:center}"
        ".wk input:checked{background:var(--btn);box-shadow:0 3px 0 color-mix(in srgb,var(--btn) 60%,#000)}"
        ".wk input::after{content:\"\";width:11px;height:20px;border:solid var(--paper);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg);opacity:0}.wk input:checked::after{opacity:1}"
-       ".wk-end{min-height:64px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.wk-end p{margin:0;font-weight:700;font-size:1.1rem}"
+       ".wk-end{min-height:64px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center}.wk-end p{margin:0;font-weight:700;font-size:1.1rem}.wk-end p:not(:empty){margin-right:18px}.btn2[hidden]{display:none}"
        ".btn2{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--gs);color:var(--gi);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--edge)}"
-       ".wk-two{display:grid;gap:22px;margin-top:34px}.wk-two h2{font-size:1.5rem}.wk-share{display:grid;gap:18px;align-items:center}.wk-share img{border-radius:18px;box-shadow:0 4px 0 var(--edge);width:180px}"
-       "@media (min-width:700px){.wk-share{grid-template-columns:180px 1fr}}"
+       ".week:lang(ko){word-break:keep-all;overflow-wrap:anywhere}.wk-two{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:22px;margin-top:34px}.wk-two h2{font-size:1.5rem}.wk-share{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}.wk-share img{border-radius:18px;box-shadow:0 4px 0 var(--edge);width:180px}"
+       "@media (min-width:700px){.wk-share{grid-template-columns:180px minmax(0,1fr)}}"
        "@media print{.top,.foot,.wk-two,.wk-end,.how{display:none}body{background:#fff}.wk{gap:4px}.wk label{padding:8px 12px;box-shadow:none;border:1px solid #bbb;break-inside:avoid}}")
 
 
