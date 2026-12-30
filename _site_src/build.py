@@ -21,7 +21,7 @@ from captions import CAPS  # noqa: E402  the captions printed on the Store image
 
 BASE = "https://tanetto.app/"
 PKG = "com.tanettoapp.tanetto"
-VERSION = "1.0.11"
+VERSION = "1.0.12"
 APP = "app/"  # the web app, relative to the site root
 # app code -> (url slug, hreflang / html lang, Google Play hl, privacy page code)
 LANGS = {
