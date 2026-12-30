@@ -33,7 +33,7 @@
     var text = sh.getAttribute("data-t") + "\n" + three.map(function (x) { return "• " + x.s; }).join("\n"), url = d.querySelector("link[rel=canonical]").href;
     function ok() { st.textContent = sh.getAttribute("data-ok"); }
     if (navigator.share) navigator.share({ text: text, url: url }).catch(function () { /* closed */ });
-    else if (navigator.clipboard) navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { /* not allowed */ });
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + "\n" + url).then(ok, function () { window.prompt("", text + "\n" + url); });
   });
   if (!navigator.share && !navigator.clipboard) sh.hidden = true;
   deal(); box.hidden = false;
