@@ -6,7 +6,7 @@ from PIL import Image
 
 e = lambda s: html.escape(s, quote=True)  # noqa: E731
 
-VERSION = "1.0.11"  # the version on Google Play: build.py checks that it is the same as its VERSION
+VERSION = "1.0.12"  # the version on Google Play: build.py checks that it is the same as its VERSION
 
 FACTS = [
     ("What it is", "A cozy self-care habit app with a little 3D companion, for Android. Habit tracker and virtual pet in one."),
@@ -14,7 +14,7 @@ FACTS = [
     ("Developer", "Snugbloom Studio, a one-person studio in Italy."),
     ("Platform", "Android 7.0 and later, on Google Play. A version that runs in the browser is on the website."),
     ("On Google Play since", "10/11/2026 (version 1.0.8)."),
-    ("Current version", VERSION + ": a home-screen widget in two sizes with your companion in 3D, the room that changes and plays its own music for seasonal events, a weekly postcard to share (only the 7 days and the season: no goals, mood or journal), an icon of your choice next to your name, a new app icon, four new Latin American destinations in Spanish and a gentler voice in all 14 languages."),
+    ("Current version", VERSION + " (December 2026): a more reliable online backup that tells you if something is wrong, a mood journal that is no longer part of the online backup, text that is easier to read in light and dark mode. The version before it brought a home-screen widget in two sizes with your companion in 3D, the room that changes and plays its own music for seasonal events, a weekly postcard to share (only the 7 days and the season: no goals, mood or journal), an icon of your choice next to your name, a new app icon, four new Latin American destinations in Spanish and a gentler voice in all 14 languages."),
     ("Price", "Free to download. Optional Tanetto Plus subscription, monthly or yearly (in Italy €4.99 a month or €44.99 a year; Google Play shows the price in each country's currency), and optional packs of Tanì, the in-app coins. No paid random boxes."),
     ("Ads", "Only reward videos that the user chooses to watch, up to 5 a day; nothing plays on its own. No ads with Plus. Anyone who enters an age under 13 gets no ads at all. For minors, and for anyone who prefers not to give their age, the videos are never personalised."),
     ("Languages (14)", "English, Italian, German, Spanish, French, Portuguese (Brazil), Japanese, Korean, Simplified Chinese, Traditional Chinese, Russian, Polish, Dutch, Turkish."),
@@ -34,7 +34,7 @@ ASSETS = [
     ("Brand", [("tanetto-icon-1024.png", "App icon: Germo the sprout (PNG, square)"),
                ("tanetto-feature-graphic.jpg", "Feature graphic with the Tanetto wordmark: all seven companions"),
                ("tanetto-feature-graphic-no-text.jpg", "Feature graphic without text")]),
-    (f"Screenshots (English, version {VERSION})", [(f"screen-en-{n:02d}.jpg", c) for n, c in enumerate([
+    ("Screenshots (English)", [(f"screen-en-{n:02d}.jpg", c) for n, c in enumerate([
         "Tiny goals, a happy little friend", "Watch your friend grow and celebrate each level",
         "Decorate a cosy room, one little thing at a time", "Trips to real places, a postcard for you",
         "Gentle reminders for water, breaks and sleep", "Meet Germo and friends",
