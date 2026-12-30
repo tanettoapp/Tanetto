@@ -118,6 +118,9 @@ def fonts_css(code, pre):
         faces.append(FACE.format(f="Caveat", w=700, u=f"{pre}caveat-700.woff2", r=LAT))
         return "".join(faces), [f"{pre}site/fonts/nunito-cyrillic-700.woff2", f"{pre}site/fonts/nunito-cyrillic-400.woff2"], \
             "--fd:'Nunito',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif;--fdw:700"
+    if code in ("pl", "tr"):  # Fredoka has no Polish or Turkish letters: the app's own "Tanetto Fredoka Fill" (see licenses.html) adds them
+        fill = FACE.format(f="Fredoka", w=600, u=f"{pre}site/fonts/fredoka-fill-600.woff2", r="U+0104,U+0105,U+0106,U+0107,U+0118,U+0119,U+011E,U+011F,U+0130,U+0143,U+0144,U+015A,U+015B,U+015E,U+015F,U+0179,U+017A,U+017B,U+017C")
+        return "".join(latin + [fill]), pl_latin + [f"{pre}site/fonts/fredoka-fill-600.woff2"], "--fd:'Fredoka','Nunito',system-ui,sans-serif;--fb:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--fdw:600"
     if code == "ja":
         return FACE.format(f="Tanetto JA", w=700, u=f"{pre}site/fonts/ja-display.woff2", r="U+0000-FFFF") + latin[-1], \
             [f"{pre}site/fonts/ja-display.woff2"], \
