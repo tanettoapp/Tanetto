@@ -72,6 +72,7 @@ def page(code, b):
     o.append(f'<section class="sec hb-app" aria-labelledby="ap"><div class="clay"><h2 id="ap">{e(x["app_t"])}</h2><p>{e(x["app_p"])}</p><div class="cta">{b.badge(code, t, "habits")}<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div></div></section>')
     o.append(f'<p class="small center">{e(week.T[code]["note"])}</p></main>')
     o.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links"><li><a href="{home}">Tanetto</a></li>'
+             f'<li><a href="{b.missed_link(code)[0]}">{e(b.missed_link(code)[1])}</a></li>'
              f'<li><a href="{week.slug(code, b)}">{e(week.T[code]["link"])}</a></li>'
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li><li><a href="{b.terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li><li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
