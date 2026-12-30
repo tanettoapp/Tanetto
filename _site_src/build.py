@@ -1,4 +1,4 @@
-"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the press kit, sitemap.xml and robots.txt.
+"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
 The home page (index.html, https://tanetto.app/) is the English page with canonical "/" and a tiny script (site/lang.js)
@@ -65,6 +65,12 @@ def habits_link(code):
     """Address and name of the free page "tiny habit ideas" (habits.py)."""
     import habits
     return habits.slug(code, sys.modules[__name__]), habits.T[code]["link"]
+
+
+def missed_link(code):
+    """Address and name of the free page "Missed a day?" (missed.py)."""
+    import missed
+    return missed.slug(code, sys.modules[__name__]), missed.T[code]["link"]
 
 
 def week_link(code):
@@ -355,6 +361,7 @@ def page(code, root=False):
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li>'
              f'<li><a href="{terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="{habits_link(code)[0]}">{e(habits_link(code)[1])}</a></li>'
+             f'<li><a href="{missed_link(code)[0]}">{e(missed_link(code)[1])}</a></li>'
              f'<li><a href="{week_link(code)[0]}">{e(week_link(code)[1])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li>'
              f'<li><a href="elimina-account.html">{e(t["delete"])}</a></li>'
@@ -372,6 +379,7 @@ def main():
     import terms
     import week
     import habits
+    import missed
     for code, (slug, *_r) in LANGS.items():
         html_, disp = page(code)
         thtml, tdisp = terms.page(code, sys.modules[__name__])
@@ -384,6 +392,8 @@ def main():
             f.write(week.page(code, sys.modules[__name__]))
         with open(os.path.join(ROOT, habits.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
             f.write(habits.page(code, sys.modules[__name__]))
+        with open(os.path.join(ROOT, missed.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
+            f.write(missed.page(code, sys.modules[__name__]))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("en", root=True)[0])
     import press
@@ -406,6 +416,9 @@ def main():
     halts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in habits.alternates(sys.modules[__name__]))
     for c in LANGS:
         sm.append(f"<url><loc>{BASE}{habits.slug(c, sys.modules[__name__])}</loc>{halts}</url>")
+    malts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in missed.alternates(sys.modules[__name__]))
+    for c in LANGS:
+        sm.append(f"<url><loc>{BASE}{missed.slug(c, sys.modules[__name__])}</loc>{malts}</url>")
     for u in (BASE + APP, BASE + "press-kit", BASE + "privacy.html"):
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")
