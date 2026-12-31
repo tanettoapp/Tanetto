@@ -1,7 +1,7 @@
 """Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
-The home page (index.html, https://tanetto.app/) is the English page with canonical "/" and a tiny script (site/lang.js)
+The home page (index.html, https://tanetto.app/) is the English page with canonical "/" (en.html too) and a tiny script (site/lang.js)
 that sends visitors to their language page; the web app lives in /app/ (built from the app repository with tools/build.py).
 Texts live in _site_src/i18n/<code>.py (one file per language), images and fonts in /site (see assets.py).
 Nothing here touches the app (/app/, privacy.html, elimina-account.html, licenses.html, fb.js, app-ads.txt) or sw.js.
@@ -200,8 +200,8 @@ def head_common(t, code, title, desc, canon, pre, og_alt, extra_css="", alternat
            f'<title>{e(title)}</title>', f'<meta name="description" content="{e(desc)}">',
            f'<link rel="canonical" href="{canon}">']
     if alternates:
-        for c, (s, h, _, _) in LANGS.items():
-            out.append(f'<link rel="alternate" hreflang="{h}" href="{BASE}{s}">')
+        for c, (_, h, _, _) in LANGS.items():
+            out.append(f'<link rel="alternate" hreflang="{h}" href="{home_url(c)}">')
         out.append(f'<link rel="alternate" hreflang="x-default" href="{BASE}">')
     out += ['<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">',
             '<meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">',
@@ -224,6 +224,12 @@ def head_common(t, code, title, desc, canon, pre, og_alt, extra_css="", alternat
     return out
 
 
+def home_url(code):
+    """Address search engines see for the main page of a language. English is https://tanetto.app/ itself: /en stays
+    online for those who pick English, but it has the same text, so its canonical and every hreflang="en" point to the root."""
+    return BASE if code == "en" else BASE + LANGS[code][0]
+
+
 def lang_menu(code, t, pre, here):
     cur = t["lang_name"]
     items = []
@@ -241,10 +247,10 @@ def badge(code, t, where, pre=""):
 
 
 def page(code, root=False):
-    """root=True: the home page https://tanetto.app/ (same content as the English page, canonical "/")."""
+    """root=True: the home page https://tanetto.app/ (same content as the English page; both have canonical "/")."""
     t = load(code)
     slug, hl, _, pcode = LANGS[code]
-    canon = BASE if root else BASE + slug
+    canon = home_url(code)
     disp = []  # text drawn with the display font (for the Japanese / Korean subsets)
 
     def D(s):
@@ -409,10 +415,10 @@ def main():
     import press
     assert press.VERSION == VERSION, "press kit and site show different versions"
     press.build(ROOT, head_common, load, icon, badge, BASE)
-    urls = [BASE + s for s, *_ in LANGS.values()]
+    urls = [home_url(c) for c in LANGS if c != "en"]  # /en is not listed: its canonical is the root
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{s}"/>' for s, h, _, _ in LANGS.values())
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{v[1]}" href="{home_url(c)}"/>' for c, v in LANGS.items())
     alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/>'
     for u in [BASE] + urls:
         sm.append(f"<url><loc>{u}</loc>{alts}</url>")
