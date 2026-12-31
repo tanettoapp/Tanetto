@@ -1,4 +1,4 @@
-"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the press kit, sitemap.xml and robots.txt.
+"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
 The home page (index.html, https://tanetto.app/) is the English page with canonical "/" and a tiny script (site/lang.js)
@@ -71,6 +71,12 @@ def missed_link(code):
     """Address and name of the free page "Missed a day?" (missed.py)."""
     import missed
     return missed.slug(code, sys.modules[__name__]), missed.T[code]["link"]
+
+
+def newyear_link(code):
+    """Address and name of the free page "A resolution that holds on rough days" (newyear.py)."""
+    import newyear
+    return newyear.slug(code, sys.modules[__name__]), newyear.T[code]["link"]
 
 
 def week_link(code):
@@ -363,6 +369,7 @@ def page(code, root=False):
              f'<li><a href="{habits_link(code)[0]}">{e(habits_link(code)[1])}</a></li>'
              f'<li><a href="{missed_link(code)[0]}">{e(missed_link(code)[1])}</a></li>'
              f'<li><a href="{week_link(code)[0]}">{e(week_link(code)[1])}</a></li>'
+             f'<li><a href="{newyear_link(code)[0]}">{e(newyear_link(code)[1])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li>'
              f'<li><a href="elimina-account.html">{e(t["delete"])}</a></li>'
              f'<li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
@@ -380,6 +387,7 @@ def main():
     import week
     import habits
     import missed
+    import newyear
     for code, (slug, *_r) in LANGS.items():
         html_, disp = page(code)
         thtml, tdisp = terms.page(code, sys.modules[__name__])
@@ -394,6 +402,8 @@ def main():
             f.write(habits.page(code, sys.modules[__name__]))
         with open(os.path.join(ROOT, missed.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
             f.write(missed.page(code, sys.modules[__name__]))
+        with open(os.path.join(ROOT, newyear.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
+            f.write(newyear.page(code, sys.modules[__name__]))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("en", root=True)[0])
     import press
@@ -419,6 +429,9 @@ def main():
     malts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in missed.alternates(sys.modules[__name__]))
     for c in LANGS:
         sm.append(f"<url><loc>{BASE}{missed.slug(c, sys.modules[__name__])}</loc>{malts}</url>")
+    nalts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in newyear.alternates(sys.modules[__name__]))
+    for c in LANGS:
+        sm.append(f"<url><loc>{BASE}{newyear.slug(c, sys.modules[__name__])}</loc>{nalts}</url>")
     for u in (BASE + APP, BASE + "press-kit", BASE + "privacy.html"):
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")
