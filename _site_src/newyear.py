@@ -28,7 +28,7 @@ CSS = missed.CSS + (
     ".ny-all dl{padding:0 0 6px}.ny-all{margin-top:14px}.hb-pick[hidden]{display:none}"
     ".ny-more li{padding:8px 0 10px;border-top:1px solid var(--line)}.ny-more li:first-child{border-top:0}.ny-more a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}.ny-more p{margin:0}"
     "@media print{.ny-on .top,.ny-on .foot,.ny-on .skip,.ny-on main>:not(#maker),.ny-on #maker>:not(.ny-card){display:none}"
-    "html,body.ny-on{background:#fff;color:#000}.ny-on::before{display:none}.ny-on #maker{box-shadow:none;background:none;padding:0;margin:0}"
+    "html,body.ny-on{background:#fff;color:#000}.ny-on::before{display:none}.ny-on #maker{display:block;border:0;box-shadow:none;background:none;padding:0;margin:0}"
     ".ny-on .ny-card{border-color:#555;background:none;break-inside:avoid;max-width:34em;margin-inline:auto}.ny-on .ny-card :is(.ny-k,h3,dt,dd,p){color:#000}.ny-on .ny-url{display:block}}")
 
 
