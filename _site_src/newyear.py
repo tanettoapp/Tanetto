@@ -11,8 +11,8 @@ import missed
 from newyear_texts import DOI, T
 
 # moments of the day offered for each resolution (same order as "goals" in the texts); the first one is preselected
-GOALS = [("home", "wake", "lunch"), ("bed", "coffee", "lunch"), ("dinner", "teeth", "bed"), ("wake", "lunch", "home"),
-         ("home", "dinner", "coffee"), ("dinner", "lunch", "bed"), ("coffee", "lunch", "dinner"), ("wake", "lunch", "teeth")]
+GOALS = [("lunch", "wake", "dinner"), ("bed", "coffee", "lunch"), ("dinner", "teeth"), ("wake", "lunch", "home"),
+         ("home", "dinner", "coffee"), ("dinner", "home", "lunch"), ("coffee", "lunch", "dinner"), ("wake", "lunch", "teeth")]
 
 CSS = missed.CSS + (
     ".hb-pick ul.ny-goals{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(7em,22%)),1fr));gap:10px;margin:14px 0 18px}.ms-why summary span{text-wrap:balance}.hab h1{font-size:clamp(min(2.2rem,12vw),8vw,3.8rem)}"
