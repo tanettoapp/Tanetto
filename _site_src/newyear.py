@@ -15,7 +15,7 @@ GOALS = [("home", "wake", "lunch"), ("bed", "coffee", "lunch"), ("dinner", "teet
          ("home", "dinner", "coffee"), ("dinner", "lunch", "bed"), ("coffee", "lunch", "dinner"), ("wake", "lunch", "teeth")]
 
 CSS = missed.CSS + (
-    ".hb-pick ul.ny-goals{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(7em,22%)),1fr));gap:10px;margin:14px 0 18px}.ms-why summary span{text-wrap:balance}"
+    ".hb-pick ul.ny-goals{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(7em,22%)),1fr));gap:10px;margin:14px 0 18px}.ms-why summary span{text-wrap:balance}.hab h1{font-size:clamp(min(2.2rem,12vw),8vw,3.8rem)}"
     ".hb-pick .ny-goals li button{display:block;height:100%;min-height:60px;padding:10px 8px;text-align:center;font-size:1.02rem;line-height:1.3}"
     ".ny-card{border:2px dashed var(--g);border-radius:22px;padding:18px 18px 8px;background:var(--paper)}"
     ".ny-card .ny-k{font-weight:700;color:var(--muted);font-size:.95rem;margin:0}.ny-card h3{font-size:1.6rem;margin:2px 0 14px;color:var(--gi)}"
