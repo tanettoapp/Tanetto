@@ -14,6 +14,7 @@ UI = {
  "stamp": "El sello", "stamp_a": "Se ha corrido la tinta, pero se lee: {c}", "stamp_b": "¡Ya se ha secado! Pone: {c}",
  "map": "El mapa de Germo", "map_p": "Cada círculo dice por cuánto fallaste: Germo está en algún punto de esa línea. Toca el mapa para ver los lugares cercanos.",
  "win": ["A la primera. Germo ni había pegado el sello.", "Dos intentos. Sospechoso.", "Tres intentos. Por la ruta con vistas.", "Cuatro intentos. Antes vi medio mundo.", "Cinco intentos. Lo pillé cerrando la maleta."],
+ "bye": ["¡Me encontraste! Pasa, te guardé medio bocadillo.", "¡Por poco! La próxima vez escribo más grande."],
  "lose": "No apareció. Germo se lo pasó bien igual.", "was": "Estaba aquí: {p}", "fact": "Y esto es verdad",
  "share_t": "Mándaselo a quien se pierde en los aparcamientos", "share": "Compartir", "copy": "Copiar", "copied": "Copiado. ¡Adelante!",
  "next": "Próxima postal en {t}", "ready": "Ha llegado una postal nueva. Ábrela", "st_found": "Encontradas", "st_row": "Días seguidos", "st_p": "Si te saltas un día, la racha sigue. Solo es una postal.",

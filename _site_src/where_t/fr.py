@@ -14,6 +14,7 @@ UI = {
  "stamp": "Le timbre", "stamp_a": "L'encre a coulé, mais on lit : {c}", "stamp_b": "C'est sec ! Il y a écrit : {c}",
  "map": "La carte de Germo", "map_p": "Chaque cercle montre de combien tu t'es trompé : Germo est quelque part sur cette ligne. Touche la carte pour voir les lieux du coin.",
  "win": ["Du premier coup. Germo n'avait même pas léché le timbre.", "Deux essais. C'est louche.", "Trois essais. Par la route panoramique.", "Quatre essais. Après un tour de la moitié du monde.", "Cinq essais. Attrapé pendant qu'il fermait sa valise."],
+ "bye": ["Tu m'as trouvé ! Entre, je t'ai gardé la moitié du sandwich.", "Presque ! La prochaine fois, j'écrirai plus gros."],
  "lose": "Introuvable. Germo a passé un bon moment quand même.", "was": "Il était ici : {p}", "fact": "Et ça, c'est vrai",
  "share_t": "Envoie-le à quelqu'un qui se perd dans les parkings", "share": "Partager", "copy": "Copier", "copied": "Copié. En route !",
  "next": "Prochaine carte postale dans {t}", "ready": "Une nouvelle carte postale est arrivée. Ouvre-la", "st_found": "Trouvées", "st_row": "Jours d'affilée", "st_p": "Un jour sauté et ta série tient bon. Ce n'est qu'une carte postale.",

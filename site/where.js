@@ -183,7 +183,7 @@
       if (!day.g.length) say("depart", U.hi); else { var l = day.g[day.g.length - 1], kb = band(km(P[l], place)); say(POSE[Math.min(3, 1 + miss % 3)], U.hot[kb][day.g.length % 2]); }
       return;
     }
-    $("cap").textContent = full(place); say(day.d === 1 ? "celebrate" : "return", day.d === 1 ? U.win[day.g.length - 1] : U.lose);
+    $("cap").textContent = full(place); say(day.d === 1 ? "celebrate" : "return", U.bye[day.d - 1]);
     $("where").textContent = U.was.replace("{p}", ""); $("where").appendChild(el("span", "", full(place))); $("fact").textContent = place.fact; $("shr").textContent = result(day) + "\n" + link();
     var all = Object.keys(st.days).map(Number).filter(function (n) { return st.days[n].d; }).sort(function (a, b) { return b - a; });
     $("sf").textContent = all.filter(function (n) { return st.days[n].d === 1; }).length + "/" + all.length; $("sr").textContent = row();

@@ -100,7 +100,7 @@ def data(code):
     for p, r, x in zip(PLACES, rows, en):
         al = [x[1], country("en", p["cc"]), p["id"]] + [ALIAS[c] for c in p["cc"] if c in ALIAS] + (["scotland"] if p["id"] == "highlands" else [])
         ps.append([r[1], country(code, p["cc"]), p["lat"], p["lon"], p["tz"], *p["a"], *p["b"], scramble(r[2]), scramble(r[3]), scramble(pic(p["id"])), "|".join(al)])
-    keys = "hi no pic picfull none pick dup left dirs hot note time night day stamp stamp_a stamp_b win lose was copied next".split()
+    keys = "hi no pic picfull none pick dup left dirs hot note time night day stamp stamp_a stamp_b win bye lose was copied next".split()
     return {"u": {k: ui[k] for k in keys}, "s": base64.b64encode(cal).decode(), "p": ps}
 
 

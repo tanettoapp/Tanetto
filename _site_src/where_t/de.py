@@ -14,6 +14,7 @@ UI = {
  "stamp": "Die Briefmarke", "stamp_a": "Die Tinte ist verlaufen, aber ich lese: {c}", "stamp_b": "Getrocknet! Da steht: {c}",
  "map": "Germos Karte", "map_p": "Jeder Ring zeigt, wie weit du daneben lagst: Germo ist irgendwo auf dieser Linie. Tipp auf die Karte, um Orte in der Nähe zu sehen.",
  "win": ["Erster Versuch. Germo hatte die Briefmarke noch nicht mal angeleckt.", "Zwei Versuche. Verdächtig gut.", "Drei Versuche. Mit kleinem Umweg über die Aussicht.", "Vier Versuche. Vorher die halbe Welt gesehen.", "Fünf Versuche. Erwischt, als er gerade den Koffer zumachte."],
+ "bye": ["Gefunden! Komm rein, ich habe dir ein halbes Brot aufgehoben.", "So knapp! Nächstes Mal schreibe ich größer."],
  "lose": "Nicht gefunden. Germo hatte trotzdem einen schönen Tag.", "was": "Er war hier: {p}", "fact": "Und das stimmt wirklich",
  "share_t": "Schick es jemandem, der sich im Parkhaus verläuft", "share": "Teilen", "copy": "Kopieren", "copied": "Kopiert. Los geht's!",
  "next": "Nächste Postkarte in {t}", "ready": "Eine neue Postkarte ist da. Aufmachen", "st_found": "Gefunden", "st_row": "Tage in Folge", "st_p": "Ein Tag Pause macht nichts, deine Serie bleibt. Ist doch nur eine Postkarte.",
