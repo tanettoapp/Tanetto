@@ -89,12 +89,13 @@ def page(code, b):
         src = f' <a class="ms-src" href="{DOI}" rel="noopener">{e(x["src"])}</a>' if n == 1 else ""
         o.append(f'<details name="why"><summary><span>{e(q)}</span>{b.icon("chev", "ic chev")}</summary><p>{e(a)}{src}</p></details>')
     links = [b.habits_link(code), b.week_link(code), b.missed_link(code)]
+    foot = links + [b.where_link(code)]
     o.append(f'</div></section><section class="sec" aria-labelledby="mo"><div class="clay"><h2 id="mo">{e(x["more_t"])}</h2><ul class="ny-more">' +
              "".join(f'<li><a href="{u}">{e(n)}</a><p>{e(d)}</p></li>' for (u, n), d in zip(links, x["more"])) + "</ul></div></section>")
     o.append(f'<section class="sec hb-app" aria-labelledby="ap"><div class="clay"><h2 id="ap">{e(x["app_t"])}</h2><p>{e(x["app_p"])}</p><div class="cta">{b.badge(code, t, "newyear")}<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div></div></section>')
     o.append(f'<p class="small center">{e(week.T[code]["note"])}</p></main>')
     o.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links"><li><a href="{home}">Tanetto</a></li>'
-             + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for u, n in links) +
+             + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for u, n in foot) +
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li><li><a href="{b.terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li><li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
              f'<p>{e(t["made_by"])}</p><p class="tm">{e(t["play_tm"])}</p></div></footer></body></html>')

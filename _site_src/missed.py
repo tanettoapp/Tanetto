@@ -66,6 +66,7 @@ def page(code, b):
              f'<li><a href="{habits.slug(code, b)}">{e(habits.T[code]["link"])}</a></li>'
              f'<li><a href="{week.slug(code, b)}">{e(week.T[code]["link"])}</a></li>'
              f'<li><a href="{b.newyear_link(code)[0]}">{e(b.newyear_link(code)[1])}</a></li>'
+             f'<li><a href="{b.where_link(code)[0]}">{e(b.where_link(code)[1])}</a></li>'
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li><li><a href="{b.terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li><li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
              f'<p>{e(t["made_by"])}</p><p class="tm">{e(t["play_tm"])}</p></div></footer></body></html>')

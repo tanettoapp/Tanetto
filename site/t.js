@@ -27,6 +27,7 @@
   }
   count("/site/" + page, false);
   if (src) count("site-src-" + src + "-" + page, true);
+  window.tanettoCount = function (ev) { count("site-" + ev + "-" + page, true); }; /* used by site/where.js */
   d.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[data-ev]");
     if (a) count("site-" + a.getAttribute("data-ev") + "-" + page, true);
