@@ -5,6 +5,7 @@ UI = {
  "h1a": "Greetings from…", "h1b": "where?",
  "lead": "Germo is small, green and always travelling. He sent you a postcard and forgot to say where from. You have five guesses.",
  "no": "Postcard no. {n}", "to": "To: you", "from": "From: no idea", "pic": "A small part of today's postcard, seen through the hole in the envelope", "picfull": "The whole postcard: {p}",
+ "hi": "Psst. Look through the hole. Where do you think I am?",
  "label": "Where is he?", "ph": "A place or a country", "go": "Guess", "tap": "Near where you tapped:", "none": "Germo has never been there. Try another name.", "pick": "Pick a place from the list first.", "dup": "You've already tried that one.",
  "left": "Guesses left: {n}", "tries": "Your guesses",
  "dirs": ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"],

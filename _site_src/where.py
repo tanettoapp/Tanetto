@@ -31,7 +31,7 @@ ALIAS = {"US": "usa|america", "GB": "uk|england|great britain", "NL": "holland",
 LAND = open(os.path.join(HERE, "where_land.txt")).read()
 SEED, LAPS = 20270104, 3
 # days 1-14: the pile of past postcards at the launch; days 15-28: the first two weeks
-FIRST = ["london", "petra", "rio", "fuji", "pyramids", "banff", "paris", "angkor", "sydney", "krakow", "galapagos", "jeju", "granada", "titicaca",
+FIRST = ["london", "petra", "rio", "fuji", "banff", "pyramids", "angkor", "paris", "sydney", "krakow", "galapagos", "jeju", "granada", "titicaca",
          "venezia", "safari", "kyoto", "moai", "kapadokya", "newyork", "antarctica", "barcelona", "iguacu", "highlands", "maldives", "moskva", "uyuni", "santorini"]
 _T = {}
 
@@ -178,7 +178,7 @@ def page(code, b):
          f'<form class="wh-form" id="form" autocomplete="off"><label for="q">{e(x["label"])}</label><div class="wh-row"><input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list" aria-describedby="msg" placeholder="{e(x["ph"])}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">'
          f'<button class="btn2 main" type="submit" id="go">{e(x["go"])}</button></div><ul class="wh-list" id="list" role="listbox" aria-label="{e(x["label"])}" hidden></ul><p class="wh-msg" id="msg" role="status"></p>'
          f'<div class="wh-sub"><p class="wh-left" id="left"></p><button class="wh-link" type="button" id="peek">{e(x["peek"])}</button></div></form>',
-         f'<div class="clay wh-end" id="end" hidden><h2 id="where" tabindex="-1"></h2><div class="wh-fact"><h3>{e(x["fact_t"])}</h3><p id="fact"></p></div>'
+         f'<div class="clay wh-end" id="end" hidden><h2 id="where" tabindex="-1"></h2><div class="wh-fact"><h3>{e(x["fact"])}</h3><p id="fact"></p></div>'
          f'<h3>{e(x["share_t"])}</h3><p class="wh-shr" id="shr"></p><div class="hb-act"><button class="btn2 main" type="button" id="share">{e(x["share"])}</button><button class="btn2" type="button" id="copy">{e(x["copy"])}</button><p role="status" id="ok"></p></div>'
          f'<dl class="wh-st"><div><dt>{e(x["st_found"])}</dt><dd id="sf"></dd></div><div><dt>{e(x["st_row"])}</dt><dd id="sr"></dd></div></dl><p class="small">{e(x["st_p"])}</p>'
          f'<p class="wh-nx" id="next" role="timer" aria-live="off"></p><button class="btn2 main" type="button" id="again" hidden>{e(x["ready"])}</button></div>',
