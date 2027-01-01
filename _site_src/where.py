@@ -153,6 +153,8 @@ def page(code, b):
     me = slug(code, b)
     canon = BASE + me
     out = b.head_common(t, code, x["title"], x["desc"], canon, "", NAME + ": " + x["h1a"] + " " + x["h1b"], CSS, alternates=False)
+    if code == "en":
+        out.append(b.DLEDEX)
     i = out.index(f'<link rel="canonical" href="{canon}">') + 1
     out[i:i] = [f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates(b)]
     out = [s.replace(f'content="{BASE}og.png"', f'content="{BASE}site/img/where/{code}-og.jpg"').replace('property="og:site_name" content="Tanetto"', f'property="og:site_name" content="{NAME}"') for s in out]
@@ -200,8 +202,10 @@ def page(code, b):
          f'<section class="sec hb-app wh-app" aria-labelledby="ap"><div class="clay"><h2 id="ap">{e(x["app_t"])}</h2><img class="p" src="site/img/where/g-wave.webp" width="220" height="220" alt="" loading="lazy"><p>{e(x["app_p"])}</p>'
          f'<div><div class="cta">{b.badge(code, t, "where").replace("utm_medium%3Dweb", "utm_medium%3Dwhere")}<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div>'
          f'<p class="web">{b.icon("arrow")}<a href="app/?src=where" data-ev="web-where">{e(t["web_link"])}</a></p></div></div></section></main>']
+    featured = "".join(f'<a href="{u}" target="_blank" rel="noopener"><img src="site/img/badge-{f}.svg" width="{w}" height="{h}" alt="Featured on {n}"></a>'
+                       for u, f, n, w, h in (("https://dle.directory", "dle-directory", "DLE.Directory", 227, 54), ("https://dles.games", "dles-games", "dles.games", 182, 55)))
     links = [b.habits_link(code), b.week_link(code), b.missed_link(code), b.newyear_link(code)]
-    o.append(f'<footer class="foot"><div class="wrap"><nav aria-label="{e(t["footer_label"])}"><ul class="links"><li><a href="{home}">Tanetto</a></li>'
+    o.append(f'<footer class="foot"><div class="wrap"><p class="wh-feat">{featured}</p><nav aria-label="{e(t["footer_label"])}"><ul class="links"><li><a href="{home}">Tanetto</a></li>'
              + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for u, n in links) +
              f'<li><a href="privacy.html?lang={pcode}#privacy">{e(t["privacy"])}</a></li><li><a href="{b.terms_slug(code)}">{e(t["terms"])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li><li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'

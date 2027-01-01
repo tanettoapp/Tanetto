@@ -230,6 +230,9 @@ def head_common(t, code, title, desc, canon, pre, og_alt, extra_css="", alternat
     return out
 
 
+DLEDEX = '<meta name="dledex-verification" content="dledex-site-6a83e67271bd643a16e84343">'  # home and /where only
+
+
 def home_url(code):
     """Address search engines see for the main page of a language. English is https://tanetto.app/ itself: /en stays
     online for those who pick English, but it has the same text, so its canonical and every hreflang="en" point to the root."""
@@ -295,6 +298,7 @@ def page(code, root=False):
     out = head_common(t, code, t["meta_title"], t["meta_desc"], canon, "", t["og_alt"])
     if root:  # before anything else loads: visitors whose browser speaks another language go to their page
         out.insert(out.index('<meta name="viewport" content="width=device-width,initial-scale=1">') + 1, '<script src="site/lang.js"></script>')
+        out.append(DLEDEX)
     out.append(f'<link rel="preload" as="image" href="site/img/{code}/hero-320.webp" imagesrcset="site/img/{code}/hero-320.webp 320w, site/img/{code}/hero-480.webp 480w, site/img/{code}/hero-640.webp 640w" imagesizes="{HERO_SIZES}" fetchpriority="high">')
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     out.append(f'<script src="site/t.js" defer data-p="{"home" if root else slug}"></script>')
