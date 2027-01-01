@@ -156,6 +156,8 @@ def page(code, b):
     if code == "en":
         out.append(b.DLEDEX)
     i = out.index(f'<link rel="canonical" href="{canon}">') + 1
+    if code == "en":  # proof for the directory Alldle that this page is ours
+        out.insert(i, '<meta name="alldle-verify" content="ByacP0UrwPLsNy-Ru2VGvUVqqdy5lRxL">')
     out[i:i] = [f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates(b)]
     out = [s.replace(f'content="{BASE}og.png"', f'content="{BASE}site/img/where/{code}-og.jpg"').replace('property="og:site_name" content="Tanetto"', f'property="og:site_name" content="{NAME}"') for s in out]
     ld = {"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "@id": canon + "#game", "url": canon, "name": NAME, "alternateName": x["link"], "description": x["desc"],
