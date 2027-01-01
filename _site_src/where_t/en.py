@@ -1,9 +1,9 @@
 UI = {
- "title": "Greetings from… where? The daily postcard game",
- "desc": "Every day Germo sends one postcard from a real place and forgets to say which. Five guesses, a funny note and a map to work it out. Free, no sign-up.",
- "link": "Greetings from… where?",
+ "title": "Postwhere: the daily geography game with one postcard a day",
+ "desc": "A free daily geography game: look at the postcard, guess the place in five tries and follow the distance, the arrow and the map. New picture quiz every day, no sign-up.",
+ "link": "Postwhere, the daily geography game", "kind": "Daily geography game",
  "h1a": "Greetings from…", "h1b": "where?",
- "lead": "Germo sent you a postcard and forgot to say where he is. You have five guesses.",
+ "lead": "Germo is small, green and always travelling. He sent you a postcard and forgot to say where from. You have five guesses.",
  "no": "Postcard no. {n}", "to": "To: you", "from": "From: no idea", "pic": "A small part of today's postcard, seen through the hole in the envelope", "picfull": "The whole postcard: {p}",
  "label": "Where is he?", "ph": "A place or a country", "go": "Guess", "tap": "Near where you tapped:", "none": "Germo has never been there. Try another name.", "pick": "Pick a place from the list first.", "dup": "You've already tried that one.",
  "left": "Guesses left: {n}", "tries": "Your guesses",
@@ -16,9 +16,10 @@ UI = {
  "lose": "Not found. Germo had a lovely time anyway.", "was": "He was here: {p}", "fact": "And this is true",
  "share_t": "Send it to someone who gets lost in car parks", "share": "Share", "copy": "Copy", "copied": "Copied. Off you go!",
  "next": "Next postcard in {t}", "ready": "A new postcard has arrived. Open it", "st_found": "Found", "st_row": "Days in a row", "st_p": "Skip a day and your row survives. It's only a postcard.",
- "album": "Your postcards", "album_p": "Found or not, they're yours to keep.",
- "app_t": "Germo travels when you get going", "app_p": "In the Tanetto app you pick a few small goals of your own. Tick them off, and he packs his suitcase and writes to you from somewhere new.",
- "how_t": "How it works", "how": ["Look through the hole in the envelope and guess the place. Type a place or a country, or tap the map.", "Each miss opens the envelope a little more and tells you how far off you were and which way to go.", "Germo helps too: first a note, then the time on his watch, then the stamp.", "Everybody gets the same postcard, and a new one arrives at midnight where you live.", "No account and no cookies. Your postcards are saved only on this device."],
+ "more": "Play another postcard", "back": "Back to today's postcard", "all": "Show all of them",
+ "album": "Past postcards", "album_p": "One for every day so far. The sealed ones are still waiting for you.",
+ "app_t": "Who is Germo?", "app_p": "He lives in Tanetto, a free app. There you pick a few small goals of your own. Tick them off, and he packs his suitcase and writes to you from somewhere new.",
+ "how_t": "How it works", "how": ["Look through the hole in the envelope and guess the place. Type a place or a country, or tap the map.", "Each miss opens the envelope a little more and tells you how far off you were and which way to go.", "Germo helps too: first a note, then the time on his watch, then the stamp.", "Everybody gets the same postcard, and a new one arrives at midnight where you live.", "No account and no cookies. Your results are saved only on this device."],
  "nojs": "This game needs JavaScript. Turn it on and the postcard will appear here.", "err": "The postcard got stuck in the post. Check your connection and try again.", "retry": "Try again",
 }
 P = """
@@ -69,7 +70,7 @@ guilin|Guilin|My boat is six sticks of bamboo. The captain is a very serious bir
 highlands|Scottish Highlands|Met somebody with a magnificent fringe. She said “moo”.|Scotland's national animal is the unicorn.
 hokkaido|Hokkaido|Two dancers in the snow, no music, no mistakes. I clapped with my leaves.|The red patch on these cranes' heads isn't feathers: it's bare skin.
 iguacu|Iguazu Falls|Two countries, one shower. I didn't need the towel, I needed a boat.|There isn't one waterfall here but about 275, side by side.
-istanbul|Istanbul|Had breakfast on one continent and tea on another. Same boat, same seagull.|It is the only big city that lies on two continents, and people commute between them by ferry.
+istanbul|Istanbul|Had breakfast on one continent and tea on another. Same boat, same seagull.|The city lies on two continents, and people commute between them by ferry.
 jeju|Jeju Island|An island with stone grandfathers and tangerines. I've been adopted.|The rocky crown by the sea came from an underwater eruption about 5,000 years ago.
 jiufen|Jiufen|Steps, lanterns, tea, more steps. My legs are writing a complaint.|The name means “nine portions”: they say nine families lived here and ordered nine of everything.
 kamchatka|Kamchatka|The ground is boiling, and the bears fish better than I do.|The Valley of Geysers was only discovered in 1941.
