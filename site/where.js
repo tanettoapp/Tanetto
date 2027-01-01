@@ -278,9 +278,13 @@
   $("back").addEventListener("click", function () { go(today); });
   $("all").addEventListener("click", function () { more = true; pile(); });
   $("peek").addEventListener("click", function () { var day = st.days[cur] || (st.days[cur] = { g: [], d: 0 }); day.p = 1; save(); render(true); $("q").focus({ preventScroll: true }); });
-  $("copy").addEventListener("click", function () { var s = $("shr").textContent; if (navigator.clipboard) navigator.clipboard.writeText(s).then(ok, function () { old(s); }); else old(s); });
-  if (navigator.share) $("share").addEventListener("click", function () { navigator.share({ text: $("shr").textContent }).then(function () { count("where-share"); }, function () { /* closed */ }); });
+  $("copy").addEventListener("click", copy);
+  function copy() { var s = $("shr").textContent; if (navigator.clipboard) navigator.clipboard.writeText(s).then(ok, function () { old(s); }); else old(s); }
+  if (navigator.share) $("share").addEventListener("click", function () { navigator.share({ text: $("shr").textContent }).then(function () { count("where-share"); }, function (e) { if (!e || e.name !== "AbortError") copy(); /* closed by the player: nothing; not allowed here (inside a game directory): copy */ }); });
   else { $("share").hidden = true; $("copy").classList.add("main"); }
+  /* inside another site's frame (game directories) the store and our other pages open in a new tab: Google Play refuses to open in a frame */
+  var fuori = true; try { fuori = window.top !== window.self; } catch (e) { /* another site: yes, a frame */ }
+  if (fuori) d.querySelectorAll("a[href]").forEach(function (a) { var h = a.getAttribute("href"); if (h.charAt(0) !== "#" && !a.hasAttribute("hreflang")) { a.target = "_blank"; a.rel = "noopener"; } });
   var rs; addEventListener("resize", function () { cancelAnimationFrame(rs); rs = requestAnimationFrame(function () { if (place) draw(S); }); });
   d.addEventListener("visibilitychange", function () { if (!d.hidden && place && cur === today && dayNo(new Date()) !== today && !((st.days[cur] || {}).g || []).length) location.reload(); });
   get();
