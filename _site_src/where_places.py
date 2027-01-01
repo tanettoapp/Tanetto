@@ -26,7 +26,7 @@ galapagos|EC|-.283|-90.550|Pacific/Galapagos|.33,.86|.78,.80
 machupicchu|PE|-13.163|-72.545|America/Lima|.56,.74|.50,.52
 uyuni|BO|-20.130|-67.490|America/La_Paz|.72,.62|.50,.92
 patagonia|AR,CL|-50.200|-73.000|America/Punta_Arenas|.67,.88|.50,.36
-moai|CL|-27.126|-109.277|Pacific/Easter|.42,.66|.53,.46
+moai|CL|-27.126|-109.277|Pacific/Easter|.86,.50|.53,.46
 antarctica|AQ|-64.500|-57.400|Antarctica/Palmer|.64,.50|.32,.72
 amazonia|BR|-3.100|-60.020|America/Manaus|.52,.66|.06,.28
 amsterdam|NL|52.373|4.900|Europe/Amsterdam|.82,.66|.38,.66

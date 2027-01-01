@@ -14,7 +14,7 @@ UI = {
  "stamp": "Znaczek", "stamp_a": "Tusz się rozmazał, ale widać: {c}", "stamp_b": "Wyschło! Jest napisane: {c}",
  "map": "Mapa Germo", "map_p": "Każdy okrąg pokazuje, o ile było pudło: Germo jest gdzieś na tej linii. Dotknij mapy, żeby zobaczyć miejsca w pobliżu.",
  "win": ["Za pierwszym razem. Germo nie zdążył nawet polizać znaczka.", "Dwie próby. Podejrzane.", "Trzy próby. Trasą widokową.", "Cztery próby. Po drodze pół świata.", "Pięć prób. Akurat zamykał walizkę."],
- "bye": ["Mamy się! Wchodź, pół kanapki jest dla ciebie.", "Prawie! Następnym razem napiszę większymi literami."],
+ "bye": ["Mamy się! Wchodź, pół kanapki jest dla ciebie.", "Ta była trudna! Następnym razem napiszę większymi literami."],
  "lose": "Nie znaleziono. Germo i tak świetnie się bawił.", "was": "Był tutaj: {p}", "fact": "A to prawda",
  "share_t": "Wyślij komuś, kto gubi się na parkingach", "share": "Udostępnij", "copy": "Kopiuj", "copied": "Skopiowane. W drogę!",
  "next": "Następna pocztówka za {t}", "ready": "Przyszła nowa pocztówka. Otwórz", "st_found": "Znalezione", "st_row": "Dni z rzędu", "st_p": "Jeden dzień przerwy niczego nie psuje. To tylko pocztówka.",

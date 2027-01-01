@@ -14,7 +14,7 @@ UI = {
  "stamp": "Il francobollo", "stamp_a": "L'inchiostro è colato, ma si legge: {c}", "stamp_b": "Si è asciugato! C'è scritto: {c}",
  "map": "La mappa di Germo", "map_p": "Ogni cerchio dice di quanto hai sbagliato: Germo è in un punto di quella linea. Tocca la mappa per vedere i luoghi lì vicino.",
  "win": ["Al primo colpo. Germo non aveva ancora leccato il francobollo.", "Due tentativi. Sospetto.", "Tre tentativi. Ho fatto il giro panoramico.", "Quattro tentativi. Prima ho visto mezzo mondo.", "Cinque tentativi. L'ho preso mentre chiudeva la valigia."],
- "bye": ["Mi hai trovato! Entra, ti ho tenuto mezzo panino.", "C'eri quasi! La prossima volta scrivo più grande."],
+ "bye": ["Mi hai trovato! Entra, ti ho tenuto mezzo panino.", "Questa era tosta! La prossima volta scrivo più grande."],
  "lose": "Non trovato. Germo si è divertito lo stesso.", "was": "Era qui: {p}", "fact": "E questa è vera",
  "share_t": "Mandala a chi si perde nei parcheggi", "share": "Condividi", "copy": "Copia", "copied": "Copiato. Vai!",
  "next": "Prossima cartolina tra {t}", "ready": "È arrivata una cartolina nuova. Aprila", "st_found": "Trovate", "st_row": "Giorni di fila", "st_p": "Se salti un giorno la fila resta. È solo una cartolina.",

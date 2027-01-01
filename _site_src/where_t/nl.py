@@ -14,7 +14,7 @@ UI = {
  "stamp": "De postzegel", "stamp_a": "De inkt is uitgelopen, maar ik lees: {c}", "stamp_b": "Hij is droog! Er staat: {c}",
  "map": "Germo's kaart", "map_p": "Elke ring laat zien hoe ver je ernaast zat: Germo is ergens op die lijn. Tik op de kaart voor de plekken in de buurt.",
  "win": ["In één keer. Germo had de postzegel nog niet eens gelikt.", "Twee pogingen. Verdacht goed.", "Drie pogingen. De toeristische route genomen.", "Vier pogingen. Eerst de halve wereld gezien.", "Vijf pogingen. Betrapt terwijl hij zijn koffer dichtdeed."],
- "bye": ["Gevonden! Kom binnen, ik heb een halve boterham voor je bewaard.", "Bijna! De volgende keer schrijf ik groter."],
+ "bye": ["Gevonden! Kom binnen, ik heb een halve boterham voor je bewaard.", "Dat was een lastige! De volgende keer schrijf ik groter."],
  "lose": "Niet gevonden. Germo had het toch naar zijn zin.", "was": "Hij was hier: {p}", "fact": "En dit is echt waar",
  "share_t": "Stuur het naar iemand die verdwaalt in parkeergarages", "share": "Delen", "copy": "Kopiëren", "copied": "Gekopieerd. Versturen maar!",
  "next": "Volgende kaart over {t}", "ready": "Er is een nieuwe kaart. Maak open", "st_found": "Gevonden", "st_row": "Dagen op rij", "st_p": "Een dagje overslaan mag, je reeks blijft staan. Het is maar een ansichtkaart.",

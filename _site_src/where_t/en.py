@@ -14,7 +14,7 @@ UI = {
  "stamp": "The stamp", "stamp_a": "The ink ran, but I can make out: {c}", "stamp_b": "It dried! It says: {c}",
  "map": "Germo's map", "map_p": "Each ring shows how far off a guess was: Germo is somewhere on that line. Tap the map to see the places nearby.",
  "win": ["First try. Germo hadn't even licked the stamp.", "Two guesses. Suspiciously good.", "Three guesses. Took the scenic route.", "Four guesses. Saw half the world first.", "Five guesses. Caught him closing his suitcase."],
- "bye": ["You found me! Come in, I saved you half a sandwich.", "So close! Next time I'll write bigger."],
+ "bye": ["You found me! Come in, I saved you half a sandwich.", "That was a hard one! Next time I'll write bigger."],
  "lose": "Not found. Germo had a lovely time anyway.", "was": "He was here: {p}", "fact": "And this is true",
  "share_t": "Send it to someone who gets lost in car parks", "share": "Share", "copy": "Copy", "copied": "Copied. Off you go!",
  "next": "Next postcard in {t}", "ready": "A new postcard has arrived. Open it", "st_found": "Found", "st_row": "Days in a row", "st_p": "Skip a day and your row survives. It's only a postcard.",

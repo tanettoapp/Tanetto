@@ -14,7 +14,7 @@ UI = {
  "stamp": "Pul", "stamp_a": "Mürekkep akmış ama şu okunuyor: {c}", "stamp_b": "Kurudu! Şöyle yazıyor: {c}",
  "map": "Germo'nun haritası", "map_p": "Her halka ne kadar ıskaladığını gösterir: Germo o çizginin üzerinde bir yerde. Yakındaki yerleri görmek için haritaya dokun.",
  "win": ["İlk denemede. Germo daha pulu bile yapıştırmamıştı.", "İki deneme. Şüpheli bir başarı.", "Üç deneme. Manzaralı yoldan geldim.", "Dört deneme. Önce yarım dünyayı gezdim.", "Beş deneme. Bavulunu kapatırken yakaladım."],
- "bye": ["Beni buldun! Gel, sandviçin yarısını sana ayırdım.", "Az kaldı! Bir dahaki sefere daha büyük yazarım."],
+ "bye": ["Beni buldun! Gel, sandviçin yarısını sana ayırdım.", "Bu zordu! Bir dahaki sefere daha büyük yazarım."],
  "lose": "Bulunamadı. Germo yine de çok eğlendi.", "was": "Buradaydı: {p}", "fact": "Üstelik bu gerçek",
  "share_t": "Otoparkta kaybolan birine gönder", "share": "Paylaş", "copy": "Kopyala", "copied": "Kopyalandı. Haydi!",
  "next": "Sonraki kartpostal: {t}", "ready": "Yeni bir kartpostal geldi. Aç", "st_found": "Bulunan", "st_row": "Üst üste gün", "st_p": "Bir gün atlarsan serin bozulmaz. Altı üstü bir kartpostal.",

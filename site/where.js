@@ -180,6 +180,7 @@
     if (fresh) openTo(day.d ? 5 : miss); else draw(day.d ? 5 : miss);
     marks(); pile(); $("cap").hidden = !day.d; $("back").hidden = cur === today;
     if (!day.d) {
+      $("more").hidden = true;
       if (!day.g.length) say("depart", U.hi); else { var l = day.g[day.g.length - 1], kb = band(km(P[l], place)); say(POSE[Math.min(3, 1 + miss % 3)], U.hot[kb][day.g.length % 2]); }
       return;
     }
@@ -259,7 +260,7 @@
     else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(shown[active].i); }
     else if (e.key === "Escape") { if (!$("list").hidden) close(); else { $("q").value = ""; chosen = -1; } }
   });
-  $("q").addEventListener("blur", function () { setTimeout(close, 120); });
+  $("q").addEventListener("blur", function () { setTimeout(function () { if (d.activeElement !== $("q")) close(); }, 120); });
   $("map").addEventListener("click", tapMap);
   $("more").addEventListener("click", function () { var n = nextPast(); if (n) go(n); });
   $("back").addEventListener("click", function () { go(today); });
