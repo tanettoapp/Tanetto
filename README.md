@@ -7,6 +7,10 @@ Site served by GitHub Pages at https://tanetto.app (CNAME).
 - `/terms` terms of use in English (the address for Google Play and the app; `?lang=<code>` and other browser languages
   go to their page through `site/terms.js`) and `/terms-it`, `/terms-de`, ...: built by the same script from
   `_site_src/terms_texts.py` (14 languages, keep them in step) with `_site_src/terms.py`.
+- `/where`, `/where-it`, ...: Postwhere, the daily geography game (`_site_src/where.py`, its header explains the data; `site/where.js`, `where-sw.js`).
+  84 places, one a day from 21/12/2026, 252 days of calendar already built, then it starts again. Never change `SEED`, `FIRST` or the order of
+  `where_places.py` after the launch. After adding a place at the bottom, give it its texts in the 14 files of `where_t/`, its postcard, and extend
+  the calendar only after the days already built. Previews: `python3 _site_src/where_images.py <local address>`.
 - `/app/` the web app: built in the app repository with `python3 tools/build.py --out <dir>` and copied here
   (without privacy.html, elimina-account.html, licenses.html, which stay at the root). Never edit `app/index.html`
   by hand: its inline script has a CSP hash.

@@ -1,4 +1,4 @@
-"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the press kit, sitemap.xml and robots.txt.
+"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the daily geography game Postwhere (where.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
 The home page (index.html, https://tanetto.app/) is the English page with canonical "/" (en.html too) and a tiny script (site/lang.js)
@@ -77,6 +77,12 @@ def newyear_link(code):
     """Address and name of the free page "A resolution that holds on rough days" (newyear.py)."""
     import newyear
     return newyear.slug(code, sys.modules[__name__]), newyear.T[code]["link"]
+
+
+def where_link(code):
+    """Address and name of the daily geography game Postwhere (where.py)."""
+    import where
+    return where.slug(code, sys.modules[__name__]), where.texts(code)[0]["link"]
 
 
 def week_link(code):
@@ -376,6 +382,7 @@ def page(code, root=False):
              f'<li><a href="{missed_link(code)[0]}">{e(missed_link(code)[1])}</a></li>'
              f'<li><a href="{week_link(code)[0]}">{e(week_link(code)[1])}</a></li>'
              f'<li><a href="{newyear_link(code)[0]}">{e(newyear_link(code)[1])}</a></li>'
+             f'<li><a href="{where_link(code)[0]}">{e(where_link(code)[1])}</a></li>'
              f'<li><a href="press-kit">{e(t["press"])}</a></li>'
              f'<li><a href="elimina-account.html">{e(t["delete"])}</a></li>'
              f'<li><a href="mailto:tanettoapp@gmail.com">{e(t["contact"])}</a></li></ul></nav>'
@@ -394,6 +401,7 @@ def main():
     import habits
     import missed
     import newyear
+    import where
     for code, (slug, *_r) in LANGS.items():
         html_, disp = page(code)
         thtml, tdisp = terms.page(code, sys.modules[__name__])
@@ -410,6 +418,9 @@ def main():
             f.write(missed.page(code, sys.modules[__name__]))
         with open(os.path.join(ROOT, newyear.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
             f.write(newyear.page(code, sys.modules[__name__]))
+        where.write(code)
+        with open(os.path.join(ROOT, where.slug(code, sys.modules[__name__]) + ".html"), "w", encoding="utf-8") as f:
+            f.write(where.page(code, sys.modules[__name__]))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("en", root=True)[0])
     import press
@@ -438,6 +449,9 @@ def main():
     nalts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in newyear.alternates(sys.modules[__name__]))
     for c in LANGS:
         sm.append(f"<url><loc>{BASE}{newyear.slug(c, sys.modules[__name__])}</loc>{nalts}</url>")
+    galts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in where.alternates(sys.modules[__name__]))
+    for c in LANGS:
+        sm.append(f"<url><loc>{BASE}{where.slug(c, sys.modules[__name__])}</loc>{galts}</url>")
     for u in (BASE + APP, BASE + "press-kit", BASE + "privacy.html"):
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")

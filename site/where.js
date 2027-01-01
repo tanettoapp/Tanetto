@@ -4,7 +4,7 @@
 (function () {
   var d = document, $ = function (i) { return d.getElementById(i); }, game = $("game"), D, U, P, today, cur, more = false, lap, place, st, K = "tanetto_where", TRIES = 5;
   var lang = d.documentElement.lang, calm = matchMedia("(prefers-reduced-motion:reduce)"), chosen = -1, active = -1, shown = [], img, S = 0, busy = 0, clock, count = window.tanettoCount || function () {};
-  var miles = /^en-(US|GB|LR)$/i.test(navigator.language || ""), loc = (navigator.language || "").slice(0, 2) === lang.slice(0, 2) && lang.length < 3 ? navigator.language : lang, nf = new Intl.NumberFormat(loc);
+  var miles = /^en-(US|GB|LR)$/i.test(navigator.language || ""), loc = (navigator.language || "").slice(0, 2) === lang.slice(0, 2) && lang.length < 3 ? navigator.language : lang, nf = new Intl.NumberFormat(loc, { useGrouping: "always" }), comma = lang === "ja" ? "\u3001" : /^zh/.test(lang) ? "\uff0c" : ", ";
   var IC = ["M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5", "M7 18h10a4 4 0 0 0 .6-7.9A6 6 0 0 0 6 11.200A3.500 3.500 0 0 0 7 18z",
     "M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 13a3 3 0 0 0 1 6zM5 10a4 4 0 0 1 6-3.400M8 2.500v1.500M2.500 9H4M3.800 4.300l1.100 1.100", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800",
     "M12 21a6.500 6.500 0 0 0 6.500-6.500c0-4.500-3.500-6-4-11.500-3 1.500-4.500 4.500-4 7.500-1-.3-1.800-1.200-2-2.500-2 2-3 4-3 6.500A6.500 6.500 0 0 0 12 21z", "M3 6h18v12H3zM3 7l9 7 9-7"];
@@ -98,7 +98,7 @@
 
   /* ---------- choosing a place ---------- */
   function label(n, p) { n.appendChild(d.createTextNode(p.n)); if (p.c !== p.n) { n.appendChild(d.createTextNode(" ")); n.appendChild(el("span", "", p.c)); } }
-  function full(p) { return p.c !== p.n ? p.n + ", " + p.c : p.n; }
+  function full(p) { return p.c !== p.n ? p.n + comma + p.c : p.n; }
   function choose(i) { chosen = i; $("q").value = full(P[i]); close(); msg(""); }
   function close() { $("list").hidden = true; $("q").setAttribute("aria-expanded", "false"); $("q").removeAttribute("aria-activedescendant"); active = -1; }
   function msg(s) { $("msg").textContent = s; }
@@ -175,7 +175,7 @@
     var had = nl.children.length; nl.textContent = "";
     (day.d ? [] : notes(day, miss)).forEach(function (o, i, all) { var li = el("li", fresh && i === all.length - 1 && (miss > 1 || !had) ? "new" : ""); li.appendChild(el("h3", "", o.t)); li.appendChild(el("p", "", o.x)); nl.insertBefore(li, nl.firstChild); });
     $("left").textContent = f(U.left, { n: TRIES - day.g.length }); $("peek").hidden = !!(miss || day.p);
-    $("stage").classList.toggle("open", !!day.d); $("form").hidden = !!day.d; $("mapp").hidden = !!day.d; $("end").hidden = !day.d;
+    $("stage").classList.toggle("open", !!day.d); $("stage").classList.toggle("wide", miss > 2); $("form").hidden = !!day.d; $("mapp").hidden = !!day.d; $("end").hidden = !day.d;
     $("hole").firstElementChild.setAttribute("aria-label", day.d ? f(U.picfull, { p: full(place) }) : U.pic);
     if (fresh) openTo(day.d ? 5 : miss); else draw(day.d ? 5 : miss);
     marks(); pile(); $("cap").hidden = !day.d; $("back").hidden = cur === today;
@@ -184,7 +184,7 @@
       return;
     }
     $("cap").textContent = full(place); say(day.d === 1 ? "celebrate" : "return", day.d === 1 ? U.win[day.g.length - 1] : U.lose);
-    $("where").textContent = f(U.was, { p: full(place) }); $("fact").textContent = place.fact; $("shr").textContent = result(day) + "\n" + link();
+    $("where").textContent = U.was.replace("{p}", ""); $("where").appendChild(el("span", "", full(place))); $("fact").textContent = place.fact; $("shr").textContent = result(day) + "\n" + link();
     var all = Object.keys(st.days).map(Number).filter(function (n) { return st.days[n].d; }).sort(function (a, b) { return b - a; });
     $("sf").textContent = all.filter(function (n) { return st.days[n].d === 1; }).length + "/" + all.length; $("sr").textContent = row();
     var nx = nextPast(); $("more").hidden = !nx; tick();
