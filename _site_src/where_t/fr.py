@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, petit et vert, t'a envoyé une carte postale et a oublié de dire d'où. Tu as cinq essais.",
  "no": "Carte postale n° {n}", "to": "À : toi", "from": "De : aucune idée", "pic": "Un petit bout de la carte postale, vu par le trou de l'enveloppe", "picfull": "La carte postale entière : {p}",
  "hi": "Psst. Regarde par le trou. Je suis où, à ton avis ?",
- "label": "Où est-il ?", "ph": "Un lieu ou un pays", "go": "Je tente", "tap": "Près de l'endroit touché :", "none": "Germo n'y est jamais allé. Essaie un autre nom.", "pick": "Choisis d'abord un lieu dans la liste.", "dup": "Celui-là, tu l'as déjà tenté.",
+ "label": "Où est-il ?", "ph": "Un lieu ou un pays", "go": "Je tente", "tap": "Près de l'endroit touché :", "none": "Germo n'y est jamais allé. Il ne connaît que les lieux marqués d'un point sur la carte.", "pick": "Choisis d'abord un lieu dans la liste.", "dup": "Celui-là, tu l'as déjà tenté.",
  "left": "Essais restants : {n}", "tries": "Tes essais",
  "dirs": ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"],
  "hot": [["Brr. C'est presque l'autre bout de la planète.", "Avec un trajet pareil, mon sandwich arrive rassis."], ["Frisquet. À deux films et une sieste d'ici.", "Mauvais coin du monde, mais quelle assurance."], ["Ça se radoucit. Tu peux ouvrir ton manteau.", "À un vol d'ici. Avec les bretzels minuscules."], ["Ça chauffe ! Un long trajet en train et tu y es.", "Tu approches. J'ai commencé à ranger."], ["Brûlant ! Si j'éternue, tu m'entends.", "Si près que ma petite feuille a frémi."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Jouer une autre carte postale", "back": "Revenir à la carte du jour", "all": "Tout afficher",
  "album": "Cartes postales passées", "album_p": "Une par jour jusqu'ici. Celles qui sont fermées t'attendent encore.",
  "app_t": "Mais qui est Germo ?", "app_p": "Il habite dans Tanetto, une appli gratuite. Tu y choisis quelques petits objectifs à toi. Quand tu les coches, il fait sa valise et t'écrit d'un nouvel endroit.",
- "how_t": "Comment ça marche", "how": ["Regarde par le trou de l'enveloppe et devine le lieu. Écris un lieu ou un pays, ou touche la carte.", "À chaque erreur, l'enveloppe s'ouvre un peu plus et tu sais à quelle distance tu étais et de quel côté aller.", "Germo aide aussi : d'abord un mot, puis l'heure à sa montre, puis le timbre.", "La carte est la même pour tout le monde, et une nouvelle arrive à minuit, heure de chez toi.", "Pas de compte, pas de cookies. Tes résultats restent uniquement sur cet appareil."],
+ "how_t": "Comment ça marche", "how": ["Regarde par le trou de l'enveloppe et devine le lieu. Écris un lieu ou un pays, ou touche la carte.", "À chaque erreur, l'enveloppe s'ouvre un peu plus et tu sais à quelle distance tu étais et de quel côté aller.", "Germo aide aussi : d'abord un mot, puis l'heure à sa montre, puis le timbre.", "La carte est la même pour tout le monde, et une nouvelle arrive à minuit, heure de chez toi.", "Pas de compte, pas de cookies. Tes essais et ta série restent sur cet appareil. On compte les visites, les parties commencées et finies et les partages, sans savoir qui tu es."],
  "nojs": "Ce jeu a besoin de JavaScript. Active-le et la carte postale apparaîtra ici.", "err": "La carte postale est coincée à la poste. Vérifie ta connexion et réessaie.", "retry": "Réessayer",
 }
 P = """
@@ -29,7 +29,7 @@ pyramids|Pyramides de Gizeh|Un chameau m'a fixé. J'ai fixé le chameau. C'est l
 santorini|Santorin|J'ai demandé où était la plage. On m'a montré en bas. Tout en bas.|L'île est le bord d'un volcan, et la mer a rempli le milieu.
 matterhorn|Cervin|J'ai iodlé. La montagne a répondu, et franchement elle chantait mieux.|Personne n'a atteint le sommet avant 1865. Beaucoup le croyaient impossible.
 fjords|Geirangerfjord|La mer s'est perdue entre les montagnes et elle a décidé de rester.|Une cascade d'ici s'appelle les Sept Sœurs. Celle d'en face, c'est le Prétendant.
-lapland|Laponie|Le soleil est rentré chez lui avant midi. J'ai dormi sous cloche, comme un bon fromage.|Les femelles rennes ont aussi des bois, et les gardent en hiver quand les mâles ont déjà perdu les leurs.
+lapland|Laponie|Le soleil est rentré chez lui avant midi. J'ai dormi sous cloche, comme un bon fromage.|Les rennes femelles ont aussi des bois, et les gardent en hiver quand les mâles ont déjà perdu les leurs.
 iceland|Islande|Le sol fume, les moutons te dévisagent et tout le monde s'appelle par son prénom.|L'annuaire était classé par prénom, car presque personne n'a de nom de famille.
 sahara|Désert du Sahara|J'ai fait un château de sable. Personne n'a remarqué. C'est une journée comme ça.|Il y a environ 10 000 ans, tout était vert ici, avec des lacs, de l'herbe et même des hippopotames.
 petra|Pétra|Je me suis glissé dans une fente du rocher et derrière, on avait posé une ville.|Le fameux Trésor n'a jamais contenu de trésor. C'était sans doute le tombeau d'un roi.
@@ -46,8 +46,8 @@ hawaii|Hawaï|La montagne fuit. Ici, tout le monde dit « aloha » et continue s
 galapagos|Îles Galápagos|Une tortue m'a doublé ce matin. Pour ma défense, elle était partie avant.|Certains oiseaux dansent ici pour montrer leurs pattes. Plus elles sont bleues, plus ça plaît.
 machupicchu|Machu Picchu|Je suis arrivé essoufflé. Un lama m'a toisé et a continué à mâcher.|Les Incas taillaient si bien les pierres qu'elles tiennent sans mortier.
 uyuni|Salar d'Uyuni|Je ne sais plus où est le haut. Par contre, mes frites sont salées à la perfection.|Le plus grand désert de sel du monde est si plat que les satellites s'en servent pour régler leurs instruments.
-patagonia|Patagonie|Le vent m'a pris mon chapeau. Puis il est revenu pour les miettes.|Un glacier d'ici, le Perito Moreno, avance parfois de deux mètres par jour.
-moai|Île de Pâques|Quinze habitants et pas un bonjour. De très beaux nez, cela dit.|Presque toutes les statues tournent le dos à la mer : elles veillaient sur les villages.
+patagonia|Patagonie|Le vent m'a pris mon chapeau. Puis il est revenu pour les miettes.|La glace du Perito Moreno, ici, s'écoule parfois de deux mètres par jour.
+moai|Île de Pâques|J'ai dit bonjour quinze fois. Personne ne s'est retourné. Ici, rester immobile, c'est du sérieux.|Presque toutes les statues tournent le dos à la mer : elles veillaient sur les villages.
 antarctica|Antarctique|Tout le monde est en smoking ici. Moi, je suis venu en légume.|Chez les manchots empereurs, le papa garde l'œuf au chaud sur ses pattes environ deux mois.
 amazonia|Forêt amazonienne|J'ai dérivé sur une feuille grande comme une table. La meilleure place de ma vie.|Environ une espèce connue sur dix dans le monde vit ici.
 amsterdam|Amsterdam|Les maisons se penchent pour lire par-dessus ton épaule. Les vélos ne freinent pas.|Les crochets en haut des maisons servent à monter les meubles : les escaliers sont trop étroits.
@@ -84,9 +84,9 @@ kyoto|Kyoto|J'ai passé un portail. Puis neuf cents autres. Je ne suis toujours 
 lencois|Lençóis Maranhenses|C'est un désert, mais il me faudrait un maillot de bain. Longue histoire.|Son nom veut dire « draps ». La pluie remplit les lagunes, et on y trouve même des poissons.
 london|Londres|Il a plu, puis il a fait beau, puis j'ai demandé pardon à un lampadaire.|Big Ben n'est pas la tour. C'est la cloche à l'intérieur.
 montsaintmichel|Mont-Saint-Michel|Je suis venu par la terre, je repartirai par la mer. Je n'ai pas bougé.|La marée est ici l'une des plus fortes d'Europe : l'eau peut monter de 14 mètres.
-moskva|Moscou|Les toits ressemblent à des glaces. Il fait trop froid pour vérifier.|Saint-Basile, c'est neuf églises en une, et il n'y a pas deux coupoles pareilles.
+moskva|Moscou|Les toits ressemblent à des glaces. Il fait trop froid pour vérifier.|Saint-Basile est née de neuf églises sur un même socle, et il n'y a pas deux coupoles pareilles.
 neuschwanstein|Château de Neuschwanstein|Le roi qui l'a construit était très timide. Côté fenêtres, il s'est lâché.|Le roi Louis II n'a passé que 172 jours dans le château de ses rêves.
-newyork|New York|Un écureuil m'a revendu mon propre sandwich. Cette ville ne dort jamais, et lui non plus.|Central Park a l'air naturel, mais tout y est fait par l'homme, même les lacs.
+newyork|New York|Un écureuil m'a revendu mon propre sandwich. Cette ville ne dort jamais, et lui non plus.|Central Park a l'air naturel, mais presque tout y est aménagé, même les lacs. Les gros rochers, eux, étaient déjà là.
 pamukkale|Pamukkale|On dirait de la neige et c'est un bain chaud. Je ne pars plus.|Son nom veut dire « château de coton ». Le blanc, c'est du calcaire laissé par les sources chaudes.
 paris|Paris|J'ai mangé un truc plein de beurre et maintenant j'ai des avis sur le cinéma.|L'été, le fer se dilate et la tour Eiffel peut grandir de 15 centimètres.
 piter|Saint-Pétersbourg|Il est onze heures du soir et il fait jour. Mon pyjama est perdu.|Les nuits d'été, les ponts s'ouvrent pour les bateaux. Si tu es du mauvais côté, tu attends.

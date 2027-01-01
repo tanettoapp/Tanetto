@@ -39,3 +39,5 @@
 @media (min-width:900px){.wh-game{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px 34px;align-items:start}.wh-play{grid-column:2;grid-row:1/3}.wh-map{grid-column:1}.wh-app .clay{grid-template-columns:minmax(0,1fr) 220px}.wh-app .p{width:220px;grid-column:2;grid-row:1/4}}
 @media (min-width:600px){.wh-say{grid-template-columns:96px minmax(0,1fr)}.wh-say img{width:96px;height:96px}}
 @media (prefers-color-scheme:dark){.hab{--sea:#22303A;--land:#4A4434;--coast:#6A6049;--dot:#C9B88F}.wh-stage{box-shadow:0 7px 0 #0F0D0B,0 22px 30px -16px #000}.wh-map .pin{stroke:#1A1714}.t0{--c:#8DB6E0}.t1{--c:#8CC4CF}.t2{--c:#DCC565}.t3{--c:#F0A35E}.t4{--c:#F08A74}.t5{--c:#93CC8B}.wh-t{color:#1A1714}}
+@media (max-width:899px){.first .wh-say{display:none}}
+@media (max-width:260px){.wh-g li{display:flex;flex-wrap:wrap}}

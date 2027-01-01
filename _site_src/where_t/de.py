@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, klein und grün, hat dir eine Postkarte geschickt und vergessen zu schreiben, woher. Du hast fünf Versuche.",
  "no": "Postkarte Nr. {n}", "to": "An: dich", "from": "Von: keine Ahnung", "pic": "Ein kleines Stück der Postkarte, durch das Loch im Umschlag gesehen", "picfull": "Die ganze Postkarte: {p}",
  "hi": "Psst. Guck mal durchs Loch. Was meinst du, wo ich bin?",
- "label": "Wo ist er?", "ph": "Ein Ort oder ein Land", "go": "Raten", "tap": "In der Nähe deines Tipps:", "none": "Da war Germo noch nie. Versuch einen anderen Namen.", "pick": "Wähl zuerst einen Ort aus der Liste.", "dup": "Den hattest du schon.",
+ "label": "Wo ist er?", "ph": "Ein Ort oder ein Land", "go": "Raten", "tap": "In der Nähe deines Tipps:", "none": "Da war Germo noch nie. Er kennt nur die Orte mit einem Punkt auf der Karte.", "pick": "Wähl zuerst einen Ort aus der Liste.", "dup": "Den hattest du schon.",
  "left": "Versuche übrig: {n}", "tries": "Deine Versuche",
  "dirs": ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"],
  "hot": [["Brr. Das ist fast die andere Seite des Planeten.", "Bei der Strecke wird selbst mein Butterbrot alt."], ["Kühl. Zwei Filme und ein Nickerchen entfernt.", "Falsche Ecke der Welt, aber sehr überzeugend."], ["Wird milder. Die Jacke darf auf.", "Ein Flug noch. Einer mit winzigen Brezeln."], ["Warm! Eine lange Zugfahrt und du bist da.", "Ganz nah. Ich räume schon mal auf."], ["Heiß! Wenn ich niese, hörst du es.", "So nah, dass mein Blatt gezuckt hat."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Noch eine Postkarte spielen", "back": "Zurück zur heutigen Postkarte", "all": "Alle zeigen",
  "album": "Frühere Postkarten", "album_p": "Eine für jeden Tag bisher. Die verschlossenen warten noch auf dich.",
  "app_t": "Wer ist eigentlich Germo?", "app_p": "Er wohnt in Tanetto, einer kostenlosen App. Dort suchst du dir ein paar kleine Ziele aus. Hakst du sie ab, packt er den Koffer und schreibt dir von einem neuen Ort.",
- "how_t": "So geht's", "how": ["Schau durchs Loch im Umschlag und errate den Ort. Tipp einen Ort oder ein Land ein oder tipp auf die Karte.", "Mit jedem Fehlversuch geht der Umschlag ein Stück weiter auf, und du erfährst, wie weit du daneben lagst und in welche Richtung es geht.", "Germo hilft auch: erst ein Zettel, dann die Uhrzeit bei ihm, dann die Briefmarke.", "Alle bekommen dieselbe Postkarte, und um Mitternacht bei dir kommt eine neue.", "Kein Konto, keine Cookies. Deine Ergebnisse bleiben nur auf diesem Gerät."],
+ "how_t": "So geht's", "how": ["Schau durchs Loch im Umschlag und errate den Ort. Tipp einen Ort oder ein Land ein oder tipp auf die Karte.", "Mit jedem Fehlversuch geht der Umschlag ein Stück weiter auf, und du erfährst, wie weit du daneben lagst und in welche Richtung es geht.", "Germo hilft auch: erst ein Zettel, dann die Uhrzeit bei ihm, dann die Briefmarke.", "Alle bekommen dieselbe Postkarte, und um Mitternacht bei dir kommt eine neue.", "Kein Konto, keine Cookies. Deine Tipps und deine Serie bleiben auf diesem Gerät. Wir zählen Besuche, begonnene und beendete Spiele und das Teilen, ohne zu wissen, wer du bist."],
  "nojs": "Das Spiel braucht JavaScript. Schalte es ein, dann erscheint die Postkarte hier.", "err": "Die Postkarte hängt in der Post fest. Prüf deine Verbindung und versuch es noch mal.", "retry": "Noch mal versuchen",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaii|Der Berg leckt. Hier sagen alle „Aloha“ und machen weiter.|Die
 galapagos|Galápagos-Inseln|Heute früh hat mich eine Schildkröte überholt. Sie hatte aber Vorsprung.|Manche Vögel tanzen hier, um ihre Füße zu zeigen. Je blauer, desto besser der Eindruck.
 machupicchu|Machu Picchu|Ich kam ohne Puste an. Ein Lama hat mich gemustert und weitergekaut.|Die Inka schnitten die Steine so genau, dass sie ohne Mörtel halten.
 uyuni|Salar de Uyuni|Ich weiß nicht mehr, wo oben ist. Dafür sind meine Pommes perfekt gesalzen.|Die größte Salzwüste der Welt ist so eben, dass Satelliten damit ihre Messgeräte prüfen.
-patagonia|Patagonien|Der Wind hat meinen Hut genommen. Dann kam er noch mal wegen der Krümel.|Ein Gletscher hier, der Perito Moreno, schiebt sich bis zu zwei Meter am Tag vorwärts.
-moai|Osterinsel|Fünfzehn Einheimische, und keiner sagt Hallo. Aber tolle Nasen.|Fast alle Statuen stehen mit dem Rücken zum Meer: Sie wachten über die Dörfer.
+patagonia|Patagonien|Der Wind hat meinen Hut genommen. Dann kam er noch mal wegen der Krümel.|Das Eis des Perito Moreno fließt hier bis zu zwei Meter am Tag.
+moai|Osterinsel|Ich habe fünfzehnmal Hallo gesagt. Keiner hat sich umgedreht. Stillstehen ist hier eine ernste Sache.|Fast alle Statuen stehen mit dem Rücken zum Meer: Sie wachten über die Dörfer.
 antarctica|Antarktis|Alle hier tragen Frack. Ich bin als Gemüse gekommen.|Kaiserpinguin-Väter wärmen das Ei rund zwei Monate lang auf ihren Füßen.
 amazonia|Amazonas-Regenwald|Ich bin auf einem Blatt vorbeigetrieben, groß wie ein Tisch. Bester Platz meines Lebens.|Etwa jede zehnte bekannte Art der Erde lebt hier.
 amsterdam|Amsterdam|Die Häuser beugen sich vor und lesen mit. Die Fahrräder bremsen nicht.|Die Haken oben an den Häusern sind für Möbel: Die Treppen sind zu schmal.
@@ -84,9 +84,9 @@ kyoto|Kyoto|Ich bin durch ein Tor gegangen. Dann durch neunhundert weitere. Bin 
 lencois|Lençóis Maranhenses|Es ist eine Wüste, aber mir fehlt die Badehose. Lange Geschichte.|Der Name heißt „Bettlaken“. Regen füllt die Lagunen, und es gibt sogar Fische darin.
 london|London|Erst Regen, dann Sonne, dann habe ich mich bei einer Laterne entschuldigt.|Big Ben ist nicht der Turm, sondern die Glocke darin.
 montsaintmichel|Mont-Saint-Michel|Gekommen bin ich über Land, abreisen werde ich übers Meer. Bewegt habe ich mich nicht.|Die Gezeiten gehören hier zu den stärksten Europas: Das Wasser kann bis zu 14 Meter steigen.
-moskva|Moskau|Die Dächer sehen aus wie Eis. Zum Probieren ist es zu kalt.|Die Basilius-Kathedrale ist neun Kirchen in einer, und keine Kuppel gleicht der anderen.
+moskva|Moskau|Die Dächer sehen aus wie Eis. Zum Probieren ist es zu kalt.|Die Basilius-Kathedrale begann als neun Kirchen auf einem Sockel, und keine Kuppel gleicht der anderen.
 neuschwanstein|Schloss Neuschwanstein|Der König, der das gebaut hat, war sehr schüchtern. Bei den Fenstern hat er übertrieben.|Ludwig II. verbrachte nur 172 Tage in seinem Traumschloss.
-newyork|New York|Ein Eichhörnchen hat mir mein eigenes Sandwich verkauft. Die Stadt schläft nie, und der auch nicht.|Der Central Park wirkt wie Natur, ist aber komplett angelegt, samt Seen.
+newyork|New York|Ein Eichhörnchen hat mir mein eigenes Sandwich verkauft. Die Stadt schläft nie, und der auch nicht.|Der Central Park wirkt wie Natur, ist aber fast ganz angelegt, samt Seen. Die großen Felsen waren schon da.
 pamukkale|Pamukkale|Sieht aus wie Schnee und ist ein warmes Bad. Ich gehe hier nicht mehr weg.|Der Name heißt „Baumwollburg“. Das Weiße ist Kalk aus den heißen Quellen.
 paris|Paris|Ich habe etwas mit viel Butter gegessen und habe jetzt Meinungen zum Kino.|Im Sommer dehnt sich das Eisen, und der Eiffelturm wird bis zu 15 Zentimeter höher.
 piter|Sankt Petersburg|Es ist elf Uhr abends und taghell. Mein Schlafanzug ist verwirrt.|In Sommernächten klappen die Brücken für die Schiffe hoch. Wer auf der falschen Seite steht, wartet.

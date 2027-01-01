@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, small and green, sent you a postcard and forgot to say where from. You have five guesses.",
  "no": "Postcard no. {n}", "to": "To: you", "from": "From: no idea", "pic": "A small part of today's postcard, seen through the hole in the envelope", "picfull": "The whole postcard: {p}",
  "hi": "Psst. Look through the hole. Where do you think I am?",
- "label": "Where is he?", "ph": "A place or a country", "go": "Guess", "tap": "Near where you tapped:", "none": "Germo has never been there. Try another name.", "pick": "Pick a place from the list first.", "dup": "You've already tried that one.",
+ "label": "Where is he?", "ph": "A place or a country", "go": "Guess", "tap": "Near where you tapped:", "none": "Germo has never been there. He only knows the places marked with a dot on the map.", "pick": "Pick a place from the list first.", "dup": "You've already tried that one.",
  "left": "Guesses left: {n}", "tries": "Your guesses",
  "dirs": ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"],
  "hot": [["Brr. That's nearly the far side of the planet.", "My sandwich would go stale on a trip that long."], ["Chilly. Two films and a nap away.", "Wrong bit of the world, but lovely confidence."], ["Getting milder. You could unzip your coat.", "One flight away. The kind with tiny pretzels."], ["Warm! One long train ride and you're here.", "You're close. I've started tidying up."], ["Hot! If I sneeze, you'll hear it.", "So close that my leaf twitched."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Play another postcard", "back": "Back to today's postcard", "all": "Show all of them",
  "album": "Past postcards", "album_p": "One for every day so far. The sealed ones are still waiting for you.",
  "app_t": "Who is Germo?", "app_p": "He lives in Tanetto, a free app. There you pick a few small goals of your own. Tick them off, and he packs his suitcase and writes to you from somewhere new.",
- "how_t": "How it works", "how": ["Look through the hole in the envelope and guess the place. Type a place or a country, or tap the map.", "Each miss opens the envelope a little more and tells you how far off you were and which way to go.", "Germo helps too: first a note, then the time on his watch, then the stamp.", "Everybody gets the same postcard, and a new one arrives at midnight where you live.", "No account and no cookies. Your results are saved only on this device."],
+ "how_t": "How it works", "how": ["Look through the hole in the envelope and guess the place. Type a place or a country, or tap the map.", "Each miss opens the envelope a little more and tells you how far off you were and which way to go.", "Germo helps too: first a note, then the time on his watch, then the stamp.", "Everybody gets the same postcard, and a new one arrives at midnight where you live.", "No account and no cookies. Your guesses and your row stay on this device. We count visits, games started and finished, and shares, without knowing who you are."],
  "nojs": "This game needs JavaScript. Turn it on and the postcard will appear here.", "err": "The postcard got stuck in the post. Check your connection and try again.", "retry": "Try again",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaii|The mountain is leaking. Everyone here says “aloha” about it.|
 galapagos|Galápagos Islands|Overtaken by a tortoise this morning. In my defence, it had a head start.|Some birds here dance to show off their feet. The bluer the feet, the better the impression.
 machupicchu|Machu Picchu|I arrived out of breath. A llama looked me up and down and kept chewing.|The Incas cut the stones so precisely that they hold together without mortar.
 uyuni|Salar de Uyuni|I can't tell up from down. My chips, on the other hand, are perfectly salted.|The largest salt flat in the world is so flat that satellites use it to check their instruments.
-patagonia|Patagonia|The wind took my hat. Then it came back for the crumbs.|One glacier here, Perito Moreno, creeps forward by up to two metres a day.
-moai|Easter Island|Fifteen locals, and not one of them said hello. Lovely noses, though.|Almost all the statues have their backs to the sea: they were watching over the villages.
+patagonia|Patagonia|The wind took my hat. Then it came back for the crumbs.|The ice of one glacier here, Perito Moreno, flows by up to two metres a day.
+moai|Easter Island|I said hello fifteen times. Nobody turned round. They take standing still very seriously.|Almost all the statues have their backs to the sea: they were watching over the villages.
 antarctica|Antarctica|Everyone here is in black tie. I came as a vegetable.|Emperor penguin dads keep the egg warm on their feet for about two months.
 amazonia|Amazon Rainforest|I floated past on a leaf the size of a table. Best seat I've ever had.|About one in ten of all known species on Earth lives here.
 amsterdam|Amsterdam|The houses lean in to read over your shoulder. The bikes do not stop.|The hooks at the top of the houses are for furniture: the stairs are too narrow.
@@ -84,9 +84,9 @@ kyoto|Kyoto|I went through one gate. Then nine hundred more. I still haven't arr
 lencois|Lençóis Maranhenses|It's a desert, but I forgot my swimsuit. Long story.|The name means “bed sheets”. Rain fills the lagoons, and there are even fish in them.
 london|London|It rained, then it was sunny, then I said sorry to a lamp post.|Big Ben isn't the tower. It's the bell inside it.
 montsaintmichel|Mont-Saint-Michel|I came by land and I'll leave by sea. I haven't moved.|The tide here is one of the strongest in Europe: the water can rise by up to 14 metres.
-moskva|Moscow|The roofs look like ice cream. It's too cold to check.|St Basil's Cathedral is nine churches in one, and no two domes are the same.
+moskva|Moscow|The roofs look like ice cream. It's too cold to check.|St Basil's Cathedral began as nine churches on one base, and no two domes are the same.
 neuschwanstein|Neuschwanstein Castle|The king who built this was very shy. I've counted the windows: he overdid it.|King Ludwig II spent only 172 days in the castle he had dreamt of.
-newyork|New York|A squirrel sold me my own sandwich. This city never sleeps, and nor does he.|Central Park looks natural, but it's all made by people, lakes included.
+newyork|New York|A squirrel sold me my own sandwich. This city never sleeps, and nor does he.|Central Park looks natural, but people designed almost all of it, lakes included. The big rocks were already there.
 pamukkale|Pamukkale|It looks like snow and it's a warm bath. I'm never leaving.|The name means “cotton castle”. The white is limestone left behind by the hot springs.
 paris|Paris|I ate something buttery and now I have opinions about cinema.|In summer the iron expands, and the Eiffel Tower can grow by up to 15 centimetres.
 piter|Saint Petersburg|It's eleven at night and broad daylight. My pyjamas are confused.|On summer nights the bridges open for the ships. If you're on the wrong side, you wait.

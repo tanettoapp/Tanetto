@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, piccolo e verde, ti ha spedito una cartolina e si è scordato di scrivere da dove. Hai cinque tentativi.",
  "no": "Cartolina n. {n}", "to": "A: te", "from": "Da: boh", "pic": "Un pezzetto della cartolina, visto dal buco della busta", "picfull": "La cartolina intera: {p}",
  "hi": "Psst. Guarda dal buco. Secondo te dove sono?",
- "label": "Dov'è?", "ph": "Un luogo o un Paese", "go": "Provo", "tap": "Vicino a dove hai toccato:", "none": "Lì Germo non c'è mai stato. Prova un altro nome.", "pick": "Prima scegli un luogo dall'elenco.", "dup": "Questo l'hai già provato.",
+ "label": "Dov'è?", "ph": "Un luogo o un Paese", "go": "Provo", "tap": "Vicino a dove hai toccato:", "none": "Lì Germo non c'è mai stato. Conosce solo i posti con un puntino sulla mappa.", "pick": "Prima scegli un luogo dall'elenco.", "dup": "Questo l'hai già provato.",
  "left": "Tentativi rimasti: {n}", "tries": "I tuoi tentativi",
  "dirs": ["nord", "nord-est", "est", "sud-est", "sud", "sud-ovest", "ovest", "nord-ovest"],
  "hot": [["Brr. Sei quasi dall'altra parte del pianeta.", "Con un viaggio così, il panino arriva secco."], ["Freddino. Due film e un pisolino di distanza.", "Pezzo di mondo sbagliato, ma che sicurezza!"], ["Si scalda. Puoi aprire la giacca.", "Un volo e ci sei. Di quelli coi salatini minuscoli."], ["Fuochino! Un treno lungo e sei qui.", "Ci sei quasi. Ho cominciato a riordinare."], ["Fuoco! Se starnutisco mi senti.", "Così vicino che mi è tremata la fogliolina."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Gioca un'altra cartolina", "back": "Torna alla cartolina di oggi", "all": "Mostrale tutte",
  "album": "Cartoline passate", "album_p": "Una per ogni giorno fin qui. Quelle chiuse ti stanno ancora aspettando.",
  "app_t": "Ma chi è Germo?", "app_p": "Abita in Tanetto, un'app gratuita. Lì scegli qualche piccolo obiettivo tuo. Quando lo spunti, lui fa la valigia e ti scrive da un posto nuovo.",
- "how_t": "Come si gioca", "how": ["Guarda dal buco della busta e indovina il luogo. Scrivi un luogo o un Paese, oppure tocca la mappa.", "A ogni errore la busta si apre un po' di più e scopri di quanto hai sbagliato e da che parte andare.", "Anche Germo ti aiuta: prima un biglietto, poi l'ora del suo orologio, poi il francobollo.", "La cartolina è la stessa per tutti e ne arriva una nuova a mezzanotte, ora di casa tua.", "Niente account e niente cookie. I risultati restano solo su questo dispositivo."],
+ "how_t": "Come si gioca", "how": ["Guarda dal buco della busta e indovina il luogo. Scrivi un luogo o un Paese, oppure tocca la mappa.", "A ogni errore la busta si apre un po' di più e scopri di quanto hai sbagliato e da che parte andare.", "Anche Germo ti aiuta: prima un biglietto, poi l'ora del suo orologio, poi il francobollo.", "La cartolina è la stessa per tutti e ne arriva una nuova a mezzanotte, ora di casa tua.", "Niente account e niente cookie. I tuoi tentativi e la tua fila restano su questo dispositivo. Contiamo le visite, le partite iniziate e finite e le condivisioni, senza sapere chi sei."],
  "nojs": "Per giocare serve JavaScript. Attivalo e la cartolina comparirà qui.", "err": "La cartolina si è persa alle poste. Controlla la connessione e riprova.", "retry": "Riprova",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaii|La montagna perde. Qui dicono tutti “aloha” e vanno avanti.|L'
 galapagos|Isole Galápagos|Stamattina mi ha superato una tartaruga. A mia difesa, era partita prima.|Certi uccelli qui ballano per mostrare le zampe. Più sono blu, più fanno colpo.
 machupicchu|Machu Picchu|Sono arrivato senza fiato. Un lama mi ha squadrato e ha continuato a masticare.|Gli Inca tagliavano le pietre così bene che stanno insieme senza malta.
 uyuni|Salar de Uyuni|Non distinguo il sopra dal sotto. In compenso le patatine sono salate al punto giusto.|La distesa di sale più grande del mondo è così piatta che i satelliti la usano per tarare gli strumenti.
-patagonia|Patagonia|Il vento mi ha rubato il cappello. Poi è tornato a prendersi le briciole.|Un ghiacciaio di qui, il Perito Moreno, avanza fino a due metri al giorno.
-moai|Isola di Pasqua|Quindici persone del posto e neanche un ciao. Nasi bellissimi, però.|Quasi tutte le statue danno le spalle al mare: facevano la guardia ai villaggi.
+patagonia|Patagonia|Il vento mi ha rubato il cappello. Poi è tornato a prendersi le briciole.|Il ghiaccio del Perito Moreno, qui, scorre fino a due metri al giorno.
+moai|Isola di Pasqua|Ho salutato quindici volte. Non si è girato nessuno. Stare fermi, qui, è una cosa seria.|Quasi tutte le statue danno le spalle al mare: facevano la guardia ai villaggi.
 antarctica|Antartide|Qui sono tutti in abito da sera. Io sono venuto da verdura.|I papà dei pinguini imperatore tengono l'uovo al caldo sulle zampe per circa due mesi.
 amazonia|Amazzonia|Ho navigato su una foglia grande come un tavolo. Il posto migliore della mia vita.|Circa una specie conosciuta su dieci, sulla Terra, vive qui.
 amsterdam|Amsterdam|Le case si sporgono per leggere quello che scrivi. Le bici non frenano.|I ganci in cima alle case servono per i mobili: le scale sono troppo strette.
@@ -84,9 +84,9 @@ kyoto|Kyoto|Ho passato un portale. Poi altri novecento. Non sono ancora arrivato
 lencois|Lençóis Maranhenses|È un deserto, ma mi servirebbe il costume. Storia lunga.|Il nome vuol dire “lenzuola”. La pioggia riempie le lagune, e dentro ci sono perfino i pesci.
 london|Londra|Ha piovuto, poi è uscito il sole, poi ho chiesto scusa a un lampione.|Il Big Ben non è la torre. È la campana che c'è dentro.
 montsaintmichel|Mont-Saint-Michel|Sono arrivato via terra e riparto via mare. Non mi sono mosso.|La marea qui è tra le più forti d'Europa: l'acqua può salire fino a 14 metri.
-moskva|Mosca|I tetti sembrano gelati. Fa troppo freddo per controllare.|San Basilio è nove chiese in una, e non c'è una cupola uguale all'altra.
+moskva|Mosca|I tetti sembrano gelati. Fa troppo freddo per controllare.|San Basilio è nata come nove chiese su un'unica base, e non c'è una cupola uguale all'altra.
 neuschwanstein|Castello di Neuschwanstein|Il re che l'ha costruito era timidissimo. Ho contato le finestre: ha esagerato.|Re Ludwig II passò solo 172 giorni nel castello che aveva sognato.
-newyork|New York|Uno scoiattolo mi ha rivenduto il mio panino. Questa città non dorme mai, e lui nemmeno.|Central Park sembra naturale, ma l'hanno fatto tutto le persone, laghi compresi.
+newyork|New York|Uno scoiattolo mi ha rivenduto il mio panino. Questa città non dorme mai, e lui nemmeno.|Central Park sembra naturale, ma quasi tutto l'hanno fatto le persone, laghi compresi. Le grandi rocce c'erano già.
 pamukkale|Pamukkale|Sembra neve ed è un bagno caldo. Io da qui non esco.|Il nome vuol dire “castello di cotone”. Il bianco è calcare lasciato dalle sorgenti calde.
 paris|Parigi|Ho mangiato una cosa piena di burro e adesso ho opinioni sul cinema.|D'estate il ferro si dilata, e la Torre Eiffel può crescere fino a 15 centimetri.
 piter|San Pietroburgo|Sono le undici di sera e c'è il sole. Il mio pigiama è confuso.|Nelle notti d'estate i ponti si aprono per le navi. Se sei dalla parte sbagliata, aspetti.
@@ -95,7 +95,7 @@ purmamarca|Purmamarca|Hanno lasciato i colori aperti e la montagna non ha resist
 rio|Rio de Janeiro|Sono salito in funivia su un pan di zucchero. È roccia. Non morderlo.|Le braccia della statua sulla collina misurano 28 metri, e i fulmini la colpiscono ogni anno.
 roma|Roma|Ho tirato una monetina e il desiderio si è avverato: un altro piatto di pasta.|Il Colosseo aveva ascensori mossi a mano, così gli animali spuntavano dal pavimento.
 schwarzwald|Foresta Nera|Un uccello di legno mi ha urlato dal muro. Erano le tre.|Qui si fanno orologi a cucù dal Settecento.
-seorak|Seoraksan|Gli alberi si danno delle arie. Rosso, arancione, e uno che non sa decidere.|Il nome vuol dire più o meno “cime innevate”, e l'autunno arriva qui prima che nel resto del Paese.
+seorak|Seoraksan|Gli alberi si danno delle arie. Rosso, arancione, e uno che non sa decidere.|Il nome vuol dire più o meno “cime innevate”, e i colori dell'autunno arrivano qui tra i primi del Paese.
 seoul|Seul|Un palazzo reale con un grattacielo dietro. Ho fatto l'inchino a tutti e due.|Il palazzo Gyeongbokgung è del 1395. Questo padiglione sta in uno stagno scavato a mano.
 sevilla|Siviglia|Quaranta gradi all'ombra, e l'ombra è prenotata fino a ottobre.|Nella torre ci sono rampe al posto delle scale: si poteva salire a cavallo.
 shanghai|Shanghai|I palazzi sono così alti che hanno un meteo tutto loro.|La torre più alta gira su se stessa mentre sale: così il vento la spinge di meno.

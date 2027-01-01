@@ -27,11 +27,13 @@ CSS = missed.CSS + open(os.path.join(HERE, "where.css"), encoding="utf-8").read(
 COUNTRIES = json.load(open(os.path.join(HERE, "where_countries.json"), encoding="utf-8"))
 COUNTRIES["ko"].update(AU="호주", AQ="남극", KR="한국")
 COUNTRIES["tr"]["US"] = "ABD"
-ALIAS = {"US": "usa|america", "GB": "uk|england|great britain", "NL": "holland", "TR": "turkey", "KR": "korea"}
+ALIAS = {"US": "usa|america", "GB": "uk|england|great britain", "NL": "holland|nederland", "TR": "turkey", "KR": "korea"}
+ALIAS.update({c: "africa" for c in ("EG", "MA", "KE", "ZM", "ZW")})
 NEAR = {"pyramids": "cairo", "machupicchu": "cusco|cuzco", "moai": "rapa nui", "matterhorn": "zermatt|cervino", "petra": "wadi musa", "greatwall": "beijing|peking",
         "fuji": "fujisan", "angkor": "siem reap", "reef": "cairns|queensland", "patagonia": "torres del paine|fitz roy", "tajmahal": "agra",
         "titicaca": "puno|uros", "chichenitza": "yucatan", "tenerife": "canary islands|teide", "tatry": "zakopane|morskie oko", "bodensee": "lindau", "piter": "petersburg",
         "sahara": "merzouga", "fjords": "norwegian fjords|geiranger", "iceland": "kirkjufell", "safari": "kilimanjaro|savanna", "tokyo": "skytree", "provence": "valensole",
+        "newyork": "nyc|central park", "paris": "eiffel|eiffel tower|tour eiffel|torre eiffel", "london": "big ben", "roma": "colosseum|colosseo|coliseum",
         "hawaii": "kilauea|big island", "banff": "moraine lake|alberta", "jeju": "seongsan", "busan": "gamcheon", "grandcanyon": "arizona", "highlands": "scotland"}
 LAND = open(os.path.join(HERE, "where_land.txt")).read()
 SEED, LAPS = 20270104, 3
@@ -156,7 +158,7 @@ def page(code, b):
     out = [s.replace(f'content="{BASE}og.png"', f'content="{BASE}site/img/where/{code}-og.jpg"').replace('property="og:site_name" content="Tanetto"', f'property="og:site_name" content="{NAME}"') for s in out]
     ld = {"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "@id": canon + "#game", "url": canon, "name": NAME, "alternateName": x["link"], "description": x["desc"],
           "inLanguage": hl, "isAccessibleForFree": True, "genre": ["Geography", "Quiz", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication",
-          "operatingSystem": "Any", "playMode": "SinglePlayer", "isPartOf": {"@id": BASE + "#site"}, "datePublished": "2027-01-04",
+          "operatingSystem": "Any", "playMode": "SinglePlayer", "isPartOf": {"@id": BASE + "#site"}, "datePublished": "2027-01-01",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
           "publisher": {"@type": "Organization", "@id": BASE + "#org", "name": "Snugbloom Studio", "url": BASE}, "image": f"{BASE}site/img/where/{code}-og.jpg"}
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
@@ -189,7 +191,7 @@ def page(code, b):
          f'<dl class="wh-st"><div><dt>{e(x["st_found"])}</dt><dd id="sf"></dd></div><div><dt>{e(x["st_row"])}</dt><dd id="sr"></dd></div></dl><p class="small">{e(x["st_p"])}</p>'
          f'<p class="wh-nx" id="next" role="timer" aria-live="off"></p><button class="btn2 main" type="button" id="again" hidden>{e(x["ready"])}</button></div>',
          f'<div class="wh-more"><button class="btn2" type="button" id="more" hidden>{e(x["more"])}</button><button class="wh-link" type="button" id="back" hidden>{e(x["back"])}</button></div>',
-         f'<ul class="wh-notes" id="notes" aria-live="polite"></ul><ul class="wh-g" id="tries" aria-label="{e(x["tries"])}"></ul></section>',
+         f'<p class="sr" id="heard" role="status"></p><ul class="wh-notes" id="notes" aria-live="polite"></ul><ul class="wh-g" id="tries" aria-label="{e(x["tries"])}"></ul></section>',
          # map
          f'<section class="wh-map" aria-labelledby="mt"><h2 id="mt">{e(x["map"])}</h2><svg class="m" id="map" viewBox="0 0 720 374" role="img" aria-labelledby="mt"><path class="land" d="{LAND}"/><g id="dots"></g><g id="marks"></g></svg>'
          f'<div class="wh-near" id="near" role="group" aria-label="{e(x["tap"])}" hidden><p>{e(x["tap"])}</p><ul></ul></div><p id="mapp">{e(x["map_p"])}</p></section></div>',

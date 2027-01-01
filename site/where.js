@@ -1,5 +1,6 @@
 /* Postwhere, the daily geography game. Everybody gets the same place on the same date (the player's own calendar day).
-   Nothing is sent anywhere: guesses, streak and album are kept only in this browser (localStorage "tanetto_where").
+   Guesses, streak and album are kept only in this browser (localStorage "tanetto_where"). On the real site, anonymous counts
+   (no cookies) go to GoatCounter through site/t.js: game started, outcome, copy/share, opened from a shared link.
    Built texts: site/where/<language>.json (see _site_src/where.py for the format). */
 (function () {
   var d = document, $ = function (i) { return d.getElementById(i); }, game = $("game"), D, U, P, today, cur, more = false, lap, place, st, K = "tanetto_where", TRIES = 5;
@@ -22,7 +23,9 @@
   function indexOf(n) { var b = atob(D.s), i = (n - 1) % b.length; return b.charCodeAt(i) ^ (((i * 73 + 41) ^ ((i >> 2) * 29)) & 255); }
 
   /* ---------- saved on this device only ---------- */
-  function load() { var o; try { o = JSON.parse(localStorage.getItem(K)); } catch (e) { o = null; } return o && o.days ? o : { v: 1, days: {} }; }
+  function load() { var o; try { o = JSON.parse(localStorage.getItem(K)); } catch (e) { o = null; } if (!o || !o.days) return { v: 1, days: {} };
+    Object.keys(o.days).forEach(function (n) { var x = o.days[n]; if (!x || !Array.isArray(x.g) || !x.g.every(function (i) { return P[i] && i === +i; })) delete o.days[n]; }); /* a damaged day is dropped, not the game */
+    return o; }
   function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) { /* private window: the game still works */ } }
   function got(n) { var o = st.days[n]; return o && o.d && !o.l; } /* played on its own day */
   function row() { /* days in a row; one skipped day between two played days is forgiven */
@@ -107,9 +110,16 @@
     return P.map(function (p) { var k = -1; p.k.forEach(function (w, j) { var at = w.indexOf(q); if (at >= 0) { var v = (at === 0 ? 0 : w.charAt(at - 1) === " " ? 2 : 6) + (j ? 1 : 0); if (k < 0 || v < k) k = v; } }); return [k, p]; })
       .filter(function (z) { return z[0] >= 0; }).sort(function (a, b) { return a[0] - b[0] || a[1].n.localeCompare(b[1].n, lang); }).map(function (z) { return z[1]; });
   }
+  function slip(a, b) { /* at most one wrong, missing or extra letter */
+    var i = 0, n = a.length, m = b.length;
+    if (Math.abs(n - m) > 1) return false;
+    while (i < n && a[i] === b[i]) i++;
+    return a.slice(i + (n >= m ? 1 : 0)) === b.slice(i + (m >= n ? 1 : 0));
+  }
+  function close1(s) { var q = norm(s); return q.length < 5 ? [] : P.filter(function (p) { return p.k.some(function (w) { return slip(q, w); }); }); }
   function suggest() {
     var ul = $("list"), used = (st.days[cur] || { g: [] }).g;
-    shown = find($("q").value); ul.textContent = ""; active = -1; $("q").removeAttribute("aria-activedescendant");
+    shown = find($("q").value); if (!shown.length) shown = close1($("q").value); ul.textContent = ""; active = -1; $("q").removeAttribute("aria-activedescendant");
     shown.forEach(function (p, i) {
       var li = el("li"); li.id = "o" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false"); label(li, p);
       if (used.indexOf(p.i) >= 0) li.setAttribute("aria-disabled", "true");
@@ -139,7 +149,9 @@
     save(); chosen = -1; $("q").value = ""; close(); msg(""); $("near").hidden = true; var t = $("tapm"); if (t) t.remove();
     if (day.d) count(cur !== today ? "where-past" : day.d === 1 ? "where-found" + day.g.length : "where-lost");
     render(true);
-    if (!day.d && matchMedia("(max-width:899px)").matches) { $("q").blur(); $("stage").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }
+    var g = P[day.g[day.g.length - 1]];
+    $("heard").textContent = day.d ? "" : g.n + comma + far(km(g, place)) + comma + U.dirs[Math.round(bearing(g, place) / 45) % 8];
+    if (!day.d && matchMedia("(max-width:899px)").matches) { $("stage").focus({ preventScroll: true }); $("stage").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }
   }
 
   /* ---------- what the page shows ---------- */
@@ -162,10 +174,10 @@
     o.push("\u201c" + (day.d === 1 ? U.win[day.g.length - 1] : U.lose) + "\u201d");
     return o.join("\n");
   }
-  function link() { return d.querySelector("link[rel=canonical]").href.replace(/^https:\/\//, "") + "#" + cur; }
+  function link() { return d.querySelector("link[rel=canonical]").href + "#" + cur; }
   function render(fresh) {
     var day = st.days[cur] || { g: [], d: 0 }, miss = day.g.length - (day.d === 1 ? 1 : 0), ul = $("tries"), nl = $("notes");
-    ul.textContent = "";
+    ul.textContent = ""; game.classList.toggle("first", !day.g.length);
     day.g.forEach(function (i) {
       var p = P[i], k = km(p, place), ok = i === place.i, t = ok ? 5 : band(k), li = el("li"), b = el("span", "wh-t t" + t), ic = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }), n = el("span"), a = Math.round(bearing(p, place));
       ic.appendChild(svg("path", { d: IC[t] })); b.appendChild(ic); li.appendChild(b); n.appendChild(el("b", "", p.n)); li.appendChild(n); li.appendChild(el("span", "d", ok ? "" : far(k)));
@@ -187,7 +199,7 @@
     $("cap").textContent = full(place); say(day.d === 1 ? "celebrate" : "return", U.bye[day.d - 1]);
     $("where").textContent = U.was.replace("{p}", ""); $("where").appendChild(el("span", "", full(place))); $("fact").textContent = place.fact; $("shr").textContent = result(day) + "\n" + link();
     var all = Object.keys(st.days).map(Number).filter(function (n) { return st.days[n].d; }).sort(function (a, b) { return b - a; });
-    $("sf").textContent = all.filter(function (n) { return st.days[n].d === 1; }).length + "/" + all.length; $("sr").textContent = row();
+    $("sf").textContent = all.filter(function (n) { return st.days[n].d === 1; }).length + "/" + all.length; $("sr").textContent = row(); $("sr").parentNode.hidden = row() === 1;
     var nx = nextPast(); $("more").hidden = !nx; tick();
     if (fresh) setTimeout(function () { $("where").focus({ preventScroll: true }); if (matchMedia("(max-width:899px)").matches) $("stage").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }, 60);
   }
@@ -210,7 +222,7 @@
     pic.onload = function () { if (cur === n) { img = pic; draw(S); } }; pic.onerror = fail; pic.src = "site/img/where/" + place.f + ".webp";
   }
   function go(n) {
-    if (n === cur) return; chosen = -1; $("q").value = ""; msg(""); $("ok").textContent = ""; $("near").hidden = true; var t = $("tapm"); if (t) t.remove();
+    if (n === cur) return; chosen = -1; $("q").value = ""; msg(""); $("ok").textContent = $("heard").textContent = ""; $("near").hidden = true; var t = $("tapm"); if (t) t.remove();
     busy++; setPlace(n); render(false); $("main").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
     if ((st.days[n] || {}).d) $("where").focus({ preventScroll: true }); else $("stage").focus({ preventScroll: true });
   }

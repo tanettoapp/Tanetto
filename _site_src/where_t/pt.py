@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, pequeno e verde, mandou um postal para você e esqueceu de dizer de onde. Você tem cinco tentativas.",
  "no": "Postal nº {n}", "to": "Para: você", "from": "De: sei lá", "pic": "Um pedacinho do postal, visto pelo buraco do envelope", "picfull": "O postal inteiro: {p}",
  "hi": "Psiu. Espia pelo buraco. Onde você acha que eu estou?",
- "label": "Cadê ele?", "ph": "Um lugar ou um país", "go": "Chutar", "tap": "Perto de onde você tocou:", "none": "O Germo nunca foi lá. Tente outro nome.", "pick": "Primeiro escolha um lugar da lista.", "dup": "Esse você já tentou.",
+ "label": "Cadê ele?", "ph": "Um lugar ou um país", "go": "Chutar", "tap": "Perto de onde você tocou:", "none": "O Germo nunca foi lá. Ele só conhece os lugares com um pontinho no mapa.", "pick": "Primeiro escolha um lugar da lista.", "dup": "Esse você já tentou.",
  "left": "Tentativas restantes: {n}", "tries": "Suas tentativas",
  "dirs": ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"],
  "hot": [["Brrr. Isso é quase do outro lado do planeta.", "Numa viagem dessas, meu sanduíche chega duro."], ["Friozinho. Dois filmes e um cochilo de distância.", "Pedaço errado do mundo, mas que confiança!"], ["Está amornando. Pode abrir o casaco.", "Um voo e você chega. Daqueles com biscoitinho."], ["Quente! Uma viagem longa de trem e pronto.", "Você está perto. Já comecei a arrumar a casa."], ["Pelando! Se eu espirrar, você ouve.", "Tão perto que minha folhinha tremeu."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Jogar outro postal", "back": "Voltar ao postal de hoje", "all": "Mostrar todos",
  "album": "Postais passados", "album_p": "Um para cada dia até aqui. Os fechados ainda esperam por você.",
  "app_t": "E quem é o Germo?", "app_p": "Ele mora no Tanetto, um app gratuito. Lá você escolhe algumas metas pequenas, só suas. Quando marca uma, ele faz a mala e escreve de um lugar novo.",
- "how_t": "Como se joga", "how": ["Espie pelo buraco do envelope e adivinhe o lugar. Escreva um lugar ou um país, ou toque no mapa.", "A cada erro o envelope abre mais um pouco, e você descobre por quanto errou e para que lado ir.", "O Germo também ajuda: primeiro um bilhete, depois a hora no relógio dele, depois o selo.", "O postal é o mesmo para todo mundo, e chega um novo à meia-noite, no horário da sua casa.", "Sem conta e sem cookies. Seus resultados ficam só neste aparelho."],
+ "how_t": "Como se joga", "how": ["Espie pelo buraco do envelope e adivinhe o lugar. Escreva um lugar ou um país, ou toque no mapa.", "A cada erro o envelope abre mais um pouco, e você descobre por quanto errou e para que lado ir.", "O Germo também ajuda: primeiro um bilhete, depois a hora no relógio dele, depois o selo.", "O postal é o mesmo para todo mundo, e chega um novo à meia-noite, no horário da sua casa.", "Sem conta e sem cookies. Seus palpites e sua sequência ficam neste aparelho. Contamos visitas, partidas começadas e terminadas e compartilhamentos, sem saber quem você é."],
  "nojs": "Este jogo precisa de JavaScript. Ative e o postal aparece aqui.", "err": "O postal ficou preso no correio. Confira sua conexão e tente de novo.", "retry": "Tentar de novo",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Havaí|A montanha está vazando. Aqui todo mundo diz “aloha” e segue 
 galapagos|Ilhas Galápagos|Uma tartaruga me ultrapassou hoje cedo. Em minha defesa, ela saiu antes.|Algumas aves daqui dançam para exibir os pés. Quanto mais azuis, mais sucesso.
 machupicchu|Machu Picchu|Cheguei sem fôlego. Uma lhama me olhou de cima a baixo e continuou mastigando.|Os incas cortavam as pedras tão bem que elas se encaixam sem argamassa.
 uyuni|Salar de Uyuni|Não sei mais o que é em cima e o que é embaixo. Mas minha batata está no ponto de sal.|O maior deserto de sal do mundo é tão plano que os satélites o usam para calibrar instrumentos.
-patagonia|Patagônia|O vento levou meu chapéu. Depois voltou para buscar as migalhas.|Uma geleira daqui, a Perito Moreno, avança até dois metros por dia.
-moai|Ilha de Páscoa|Quinze moradores e nenhum oi. Mas que narizes bonitos.|Quase todas as estátuas ficam de costas para o mar: elas cuidavam das aldeias.
+patagonia|Patagônia|O vento levou meu chapéu. Depois voltou para buscar as migalhas.|O gelo do Perito Moreno, aqui, desliza até dois metros por dia.
+moai|Ilha de Páscoa|Dei oi quinze vezes. Ninguém se virou. Aqui, ficar parado é coisa séria.|Quase todas as estátuas ficam de costas para o mar: elas cuidavam das aldeias.
 antarctica|Antártida|Todo mundo aqui está de smoking. Eu vim de legume.|O papai pinguim-imperador aquece o ovo sobre os pés por uns dois meses.
 amazonia|Amazônia|Passei boiando numa folha do tamanho de uma mesa. Melhor lugar da minha vida.|Cerca de uma em cada dez espécies conhecidas da Terra vive aqui.
 amsterdam|Amsterdã|As casas se inclinam para ler o que você escreve. As bicicletas não freiam.|Os ganchos no alto das casas servem para os móveis: as escadas são estreitas demais.
@@ -84,9 +84,9 @@ kyoto|Quioto|Passei por um portal. Depois por mais novecentos. Ainda não chegue
 lencois|Lençóis Maranhenses|É um deserto, mas eu devia ter trazido a sunga. Longa história.|A chuva enche as lagoas entre as dunas, e dentro delas vivem até peixes.
 london|Londres|Choveu, depois fez sol, depois pedi desculpas a um poste.|O Big Ben não é a torre. É o sino que fica dentro dela.
 montsaintmichel|Monte Saint-Michel|Vim por terra e vou embora por mar. Não saí do lugar.|A maré daqui é uma das mais fortes da Europa: a água pode subir até 14 metros.
-moskva|Moscou|Os telhados parecem sorvete. Está frio demais para conferir.|A Catedral de São Basílio são nove igrejas em uma, e não há duas cúpulas iguais.
+moskva|Moscou|Os telhados parecem sorvete. Está frio demais para conferir.|A Catedral de São Basílio nasceu como nove igrejas sobre uma só base, e não há duas cúpulas iguais.
 neuschwanstein|Castelo de Neuschwanstein|O rei que construiu isto era muito tímido. Contei as janelas: ele exagerou.|O rei Luís II passou só 172 dias no castelo dos seus sonhos.
-newyork|Nova York|Um esquilo me vendeu meu próprio sanduíche. Esta cidade nunca dorme, e ele também não.|O Central Park parece natural, mas foi todo feito por gente, lagos incluídos.
+newyork|Nova York|Um esquilo me vendeu meu próprio sanduíche. Esta cidade nunca dorme, e ele também não.|O Central Park parece natural, mas quase tudo foi feito por gente, lagos incluídos. As pedras grandes já estavam lá.
 pamukkale|Pamukkale|Parece neve e é banho quente. Não saio mais daqui.|O nome quer dizer “castelo de algodão”. O branco é calcário deixado pelas fontes termais.
 paris|Paris|Comi uma coisa cheia de manteiga e agora tenho opiniões sobre cinema.|No verão o ferro dilata, e a Torre Eiffel pode crescer até 15 centímetros.
 piter|São Petersburgo|São onze da noite e está claro. Meu pijama ficou confuso.|Nas noites de verão as pontes se abrem para os navios. Se você está do lado errado, espera.

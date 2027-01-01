@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, mały i zielony, przysłał ci pocztówkę i zapomniał napisać skąd. Masz pięć prób.",
  "no": "Pocztówka nr {n}", "to": "Do: ciebie", "from": "Od: nie wiadomo skąd", "pic": "Kawałek pocztówki widoczny przez dziurę w kopercie", "picfull": "Cała pocztówka: {p}",
  "hi": "Psst. Zajrzyj przez dziurę. Jak myślisz, gdzie jestem?",
- "label": "Gdzie on jest?", "ph": "Miejsce albo kraj", "go": "Zgaduję", "tap": "Blisko dotkniętego miejsca:", "none": "Germo nigdy tam nie był. Spróbuj innej nazwy.", "pick": "Najpierw wybierz miejsce z listy.", "dup": "To już było.",
+ "label": "Gdzie on jest?", "ph": "Miejsce albo kraj", "go": "Zgaduję", "tap": "Blisko dotkniętego miejsca:", "none": "Germo nigdy tam nie był. Zna tylko miejsca zaznaczone kropką na mapie.", "pick": "Najpierw wybierz miejsce z listy.", "dup": "To już było.",
  "left": "Pozostałe próby: {n}", "tries": "Twoje próby",
  "dirs": ["północ", "północny wschód", "wschód", "południowy wschód", "południe", "południowy zachód", "zachód", "północny zachód"],
  "hot": [["Brr. To prawie druga strona planety.", "W takiej podróży zeschłaby mi kanapka."], ["Chłodno. Dwa filmy i drzemka stąd.", "Nie ta część świata, ale co za pewność siebie!"], ["Robi się cieplej. Możesz rozpiąć kurtkę.", "Jeden lot stąd. Taki z maleńkimi precelkami."], ["Ciepło! Jedna długa jazda pociągiem i jesteś.", "Już blisko. Zacząłem sprzątać."], ["Gorąco! Jak kichnę, to usłyszysz.", "Tak blisko, że drgnął mi listek."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Zagraj inną pocztówką", "back": "Wróć do dzisiejszej pocztówki", "all": "Pokaż wszystkie",
  "album": "Poprzednie pocztówki", "album_p": "Po jednej na każdy dzień. Te zaklejone wciąż na ciebie czekają.",
  "app_t": "A kim jest Germo?", "app_p": "Mieszka w Tanetto, darmowej aplikacji. Wybierasz tam kilka małych celów dla siebie. Gdy je odhaczasz, on pakuje walizkę i pisze do ciebie z nowego miejsca.",
- "how_t": "Jak grać", "how": ["Zajrzyj przez dziurę w kopercie i zgadnij miejsce. Wpisz miejsce albo kraj lub dotknij mapy.", "Po każdym pudle koperta otwiera się trochę bardziej, a ty wiesz, jak daleko było i w którą stronę iść.", "Germo też pomaga: najpierw liścik, potem godzina na zegarku, a na końcu znaczek.", "Wszyscy dostają tę samą pocztówkę, a nowa przychodzi o północy twojego czasu.", "Bez konta i bez ciasteczek. Wyniki zostają tylko na tym urządzeniu."],
+ "how_t": "Jak grać", "how": ["Zajrzyj przez dziurę w kopercie i zgadnij miejsce. Wpisz miejsce albo kraj lub dotknij mapy.", "Po każdym pudle koperta otwiera się trochę bardziej, a ty wiesz, jak daleko było i w którą stronę iść.", "Germo też pomaga: najpierw liścik, potem godzina na zegarku, a na końcu znaczek.", "Wszyscy dostają tę samą pocztówkę, a nowa przychodzi o północy twojego czasu.", "Bez konta i bez ciasteczek. Twoje odpowiedzi i seria zostają na tym urządzeniu. Liczymy odwiedziny, rozpoczęte i skończone gry oraz udostępnienia, nie wiedząc, kim jesteś."],
  "nojs": "Ta gra potrzebuje JavaScriptu. Włącz go, a pocztówka pojawi się tutaj.", "err": "Pocztówka utknęła na poczcie. Sprawdź połączenie i spróbuj jeszcze raz.", "retry": "Spróbuj ponownie",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaje|Góra przecieka. Wszyscy mówią „aloha” i robią swoje.|Wyspa
 galapagos|Wyspy Galapagos|Rano wyprzedził mnie żółw. Na swoją obronę powiem, że wystartował wcześniej.|Niektóre ptaki tańczą tu, żeby pokazać stopy. Im bardziej niebieskie, tym lepsze wrażenie.
 machupicchu|Machu Picchu|Dotarłem bez tchu. Lama zmierzyła mnie wzrokiem i żuła dalej.|Inkowie cięli kamienie tak dokładnie, że trzymają się bez zaprawy.
 uyuni|Salar de Uyuni|Nie wiem, gdzie góra, a gdzie dół. Za to frytki mam idealnie posolone.|Największe solnisko świata jest tak płaskie, że satelity sprawdzają na nim swoje przyrządy.
-patagonia|Patagonia|Wiatr zabrał mi kapelusz. Potem wrócił po okruszki.|Tutejszy lodowiec Perito Moreno przesuwa się nawet o dwa metry dziennie.
-moai|Wyspa Wielkanocna|Piętnastu miejscowych i ani jednego „cześć”. Ale nosy piękne.|Prawie wszystkie posągi stoją tyłem do morza: pilnowały wiosek.
+patagonia|Patagonia|Wiatr zabrał mi kapelusz. Potem wrócił po okruszki.|Lód tutejszego lodowca Perito Moreno płynie nawet o dwa metry dziennie.
+moai|Wyspa Wielkanocna|Przywitałem się piętnaście razy. Nikt się nie odwrócił. Stanie w bezruchu to tu poważna sprawa.|Prawie wszystkie posągi stoją tyłem do morza: pilnowały wiosek.
 antarctica|Antarktyda|Wszyscy tu są we frakach. Ja przyszedłem jako warzywo.|Ojcowie pingwinów cesarskich przez około dwa miesiące grzeją jajo na swoich stopach.
 amazonia|Puszcza Amazońska|Płynąłem na liściu wielkim jak stół. Najlepsze miejsce w moim życiu.|Żyje tu mniej więcej co dziesiąty znany gatunek na Ziemi.
 amsterdam|Amsterdam|Domy pochylają się, żeby czytać ci przez ramię. Rowery nie hamują.|Haki na szczytach domów służą do wciągania mebli: schody są za wąskie.
@@ -84,9 +84,9 @@ kyoto|Kioto|Przeszedłem przez bramę. Potem przez dziewięćset kolejnych. Dale
 lencois|Lençóis Maranhenses|To pustynia, ale przydałyby się kąpielówki. Długa historia.|Nazwa znaczy „prześcieradła”. Deszcz wypełnia laguny, a pływają w nich nawet ryby.
 london|Londyn|Padało, potem wyszło słońce, potem przeprosiłem latarnię.|Big Ben to nie wieża. To dzwon w środku.
 montsaintmichel|Mont Saint-Michel|Przyszedłem lądem, a wrócę morzem. Nie ruszałem się z miejsca.|Pływy są tu jednymi z najsilniejszych w Europie: woda może się podnieść nawet o 14 metrów.
-moskva|Moskwa|Dachy wyglądają jak lody. Za zimno, żeby sprawdzać.|Sobór Wasyla Błogosławionego to dziewięć świątyń w jednej, a każda kopuła jest inna.
+moskva|Moskwa|Dachy wyglądają jak lody. Za zimno, żeby sprawdzać.|Sobór Wasyla Błogosławionego powstał jako dziewięć świątyń na jednej podstawie, a każda kopuła jest inna.
 neuschwanstein|Zamek Neuschwanstein|Król, który to zbudował, był bardzo nieśmiały. Ale z oknami przesadził.|Król Ludwik II spędził w wymarzonym zamku tylko 172 dni.
-newyork|Nowy Jork|Wiewiórka sprzedała mi moją własną kanapkę. To miasto nigdy nie śpi, ona też nie.|Central Park wygląda naturalnie, ale w całości zbudowali go ludzie, razem z jeziorami.
+newyork|Nowy Jork|Wiewiórka sprzedała mi moją własną kanapkę. To miasto nigdy nie śpi, ona też nie.|Central Park wygląda naturalnie, ale prawie cały stworzyli ludzie, razem z jeziorami. Duże skały były tu już wcześniej.
 pamukkale|Pamukkale|Wygląda jak śnieg, a to ciepła kąpiel. Nigdzie się stąd nie ruszam.|Nazwa znaczy „bawełniany zamek”. Ta biel to wapień z gorących źródeł.
 paris|Paryż|Zjadłem coś bardzo maślanego i teraz mam opinie o kinie.|Latem żelazo się rozszerza i wieża Eiffla może urosnąć nawet o 15 centymetrów.
 piter|Petersburg|Jedenasta wieczorem, a jasno jak w dzień. Moja piżama nic nie rozumie.|W letnie noce mosty otwierają się dla statków. Kto został po złej stronie, czeka.

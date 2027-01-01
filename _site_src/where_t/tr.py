@@ -6,7 +6,7 @@ UI = {
  "lead": "Küçük yeşil Germo sana bir kartpostal yolladı ama nereden yazdığını söylemeyi unuttu. Beş hakkın var.",
  "no": "Kartpostal no. {n}", "to": "Kime: sana", "from": "Nereden: bilinmiyor", "pic": "Kartpostalın zarftaki delikten görünen küçük bir parçası", "picfull": "Kartpostalın tamamı: {p}",
  "hi": "Pşşt. Delikten bir bak. Sence neredeyim?",
- "label": "Nerede bu?", "ph": "Bir yer ya da ülke", "go": "Tahmin et", "tap": "Dokunduğun yere yakın olanlar:", "none": "Germo oraya hiç gitmedi. Başka bir isim dene.", "pick": "Önce listeden bir yer seç.", "dup": "Bunu zaten denedin.",
+ "label": "Nerede bu?", "ph": "Bir yer ya da ülke", "go": "Tahmin et", "tap": "Dokunduğun yere yakın olanlar:", "none": "Germo oraya hiç gitmedi. Yalnızca haritada noktayla gösterilen yerleri biliyor.", "pick": "Önce listeden bir yer seç.", "dup": "Bunu zaten denedin.",
  "left": "Kalan hak: {n}", "tries": "Tahminlerin",
  "dirs": ["kuzey", "kuzeydoğu", "doğu", "güneydoğu", "güney", "güneybatı", "batı", "kuzeybatı"],
  "hot": [["Brr. Neredeyse gezegenin öbür ucu.", "Bu kadar yolda sandviçim bayatlar."], ["Serin. İki film, bir şekerleme uzaktasın.", "Dünyanın yanlış köşesi ama özgüven tam."], ["Ilıyor. Montunun önünü açabilirsin.", "Bir uçuş mesafesi. Minik krakerli olanlardan."], ["Sıcak! Uzunca bir tren yolculuğu kaldı.", "Yaklaştın. Ortalığı toplamaya başladım."], ["Yanıyorsun! Hapşırsam duyarsın.", "O kadar yakın ki yaprağım kıpırdadı."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Bir kartpostal daha oyna", "back": "Bugünün kartpostalına dön", "all": "Hepsini göster",
  "album": "Geçmiş kartpostallar", "album_p": "Bugüne kadar her gün için bir tane. Kapalı olanlar hâlâ seni bekliyor.",
  "app_t": "Peki Germo kim?", "app_p": "Ücretsiz bir uygulama olan Tanetto'da yaşıyor. Orada kendine birkaç küçük hedef seçersin. Sen onları işaretledikçe o bavulunu toplar ve sana yeni bir yerden yazar.",
- "how_t": "Nasıl oynanır", "how": ["Zarftaki delikten bak ve yeri tahmin et. Bir yer ya da ülke yaz veya haritaya dokun.", "Her yanlışta zarf biraz daha açılır; ne kadar ıskaladığını ve hangi yöne gideceğini öğrenirsin.", "Germo da yardım eder: önce bir not, sonra saati, sonra pul.", "Kartpostal herkes için aynı; yenisi senin saatinle gece yarısı gelir.", "Hesap yok, çerez yok. Sonuçların yalnızca bu cihazda kalır."],
+ "how_t": "Nasıl oynanır", "how": ["Zarftaki delikten bak ve yeri tahmin et. Bir yer ya da ülke yaz veya haritaya dokun.", "Her yanlışta zarf biraz daha açılır; ne kadar ıskaladığını ve hangi yöne gideceğini öğrenirsin.", "Germo da yardım eder: önce bir not, sonra saati, sonra pul.", "Kartpostal herkes için aynı; yenisi senin saatinle gece yarısı gelir.", "Hesap yok, çerez yok. Tahminlerin ve serin bu cihazda kalır. Ziyaretleri, başlanan ve biten oyunları ve paylaşımları sayıyoruz ama kim olduğunu bilmiyoruz."],
  "nojs": "Bu oyun için JavaScript gerekiyor. Açarsan kartpostal burada görünür.", "err": "Kartpostal postada takıldı. Bağlantını kontrol edip tekrar dene.", "retry": "Tekrar dene",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaii|Dağ sızdırıyor. Herkes “aloha” deyip işine bakıyor.|Ada 
 galapagos|Galápagos Adaları|Bu sabah beni bir kaplumbağa solladı. Ama o daha erken çıkmıştı.|Buradaki bazı kuşlar ayaklarını göstermek için dans eder. Ne kadar maviyse o kadar etkileyici.
 machupicchu|Machu Picchu|Nefes nefese vardım. Bir lama beni süzdü ve çiğnemeye devam etti.|İnkalar taşları o kadar düzgün kesmiş ki harçsız duruyorlar.
 uyuni|Uyuni Tuz Gölü|Yukarısı neresi, aşağısı neresi bilmiyorum. Ama patateslerimin tuzu tam kararında.|Dünyanın en büyük tuz düzlüğü o kadar düz ki uydular aletlerini burada ayarlıyor.
-patagonia|Patagonya|Rüzgâr şapkamı aldı. Sonra kırıntılar için geri geldi.|Buradaki Perito Moreno buzulu günde iki metreye kadar ilerliyor.
-moai|Paskalya Adası|On beş yerli, bir tanesi bile selam vermedi. Burunları güzel ama.|Heykellerin neredeyse hepsi denize sırtını dönmüş: köylere göz kulak oluyorlardı.
+patagonia|Patagonya|Rüzgâr şapkamı aldı. Sonra kırıntılar için geri geldi.|Buradaki Perito Moreno buzulunun buzu günde iki metreye kadar akıyor.
+moai|Paskalya Adası|On beş kez selam verdim. Kimse dönüp bakmadı. Burada kıpırdamadan durmak ciddi iş.|Heykellerin neredeyse hepsi denize sırtını dönmüş: köylere göz kulak oluyorlardı.
 antarctica|Antarktika|Burada herkes smokinli. Ben sebze olarak geldim.|İmparator penguen babaları yumurtayı yaklaşık iki ay ayaklarının üstünde sıcak tutar.
 amazonia|Amazon Ormanları|Masa kadar bir yaprağın üstünde süzüldüm. Hayatımın en iyi koltuğu.|Dünyada bilinen her on türden yaklaşık biri burada yaşıyor.
 amsterdam|Amsterdam|Evler ne yazdığını okumak için öne eğiliyor. Bisikletler fren yapmıyor.|Evlerin tepesindeki kancalar mobilya için: merdivenler çok dar.
@@ -84,9 +84,9 @@ kyoto|Kyoto|Bir kapıdan geçtim. Sonra dokuz yüz tanesinden daha. Hâlâ varam
 lencois|Lençóis Maranhenses|Burası çöl ama mayom yanımda değil. Uzun hikâye.|Adı “çarşaflar” demek. Yağmur gölcükleri doldurur, içlerinde balık bile yaşar.
 london|Londra|Yağmur yağdı, sonra güneş açtı, sonra bir sokak lambasından özür diledim.|Big Ben kule değil. İçindeki çanın adı.
 montsaintmichel|Mont Saint-Michel|Karadan geldim, denizden döneceğim. Yerimden kımıldamadım.|Gelgit burada Avrupa'nın en güçlülerinden: su 14 metreye kadar yükselebiliyor.
-moskva|Moskova|Çatılar dondurmaya benziyor. Kontrol edemeyecek kadar soğuk.|Aziz Vasil Katedrali aslında bir arada dokuz kilise ve hiçbir kubbesi diğerine benzemez.
+moskva|Moskova|Çatılar dondurmaya benziyor. Kontrol edemeyecek kadar soğuk.|Aziz Vasil Katedrali tek bir temel üzerinde dokuz kilise olarak başladı ve hiçbir kubbesi diğerine benzemez.
 neuschwanstein|Neuschwanstein Şatosu|Bunu yaptıran kral çok utangaçmış. Pencerelerde ise abartmış.|Kral II. Ludwig hayalini kurduğu şatoda yalnızca 172 gün geçirdi.
-newyork|New York|Bir sincap bana kendi sandviçimi sattı. Bu şehir hiç uyumuyor, o da öyle.|Central Park doğal görünür ama göller dahil her şeyini insanlar yaptı.
+newyork|New York|Bir sincap bana kendi sandviçimi sattı. Bu şehir hiç uyumuyor, o da öyle.|Central Park doğal görünür ama göller dahil neredeyse her şeyini insanlar yaptı. Büyük kayalar zaten oradaydı.
 pamukkale|Pamukkale|Kar gibi görünüyor ama sıcacık banyo. Buradan çıkmam.|Bu beyazlık, sıcak suların yıllar içinde bıraktığı kireç taşı.
 paris|Paris|Çok tereyağlı bir şey yedim, artık sinema hakkında fikirlerim var.|Yazın demir genleşir ve Eyfel Kulesi 15 santimetreye kadar uzayabilir.
 piter|Sankt Petersburg|Gecenin on biri ve gün ışığı var. Pijamam şaşkın.|Yaz geceleri köprüler gemiler için açılır. Yanlış taraftaysan beklersin.

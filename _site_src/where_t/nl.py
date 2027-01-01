@@ -6,7 +6,7 @@ UI = {
  "lead": "Germo, klein en groen, stuurde je een ansichtkaart en vergat erbij te zetten waarvandaan. Je hebt vijf pogingen.",
  "no": "Kaart nr. {n}", "to": "Aan: jou", "from": "Van: geen idee", "pic": "Een klein stukje van de ansichtkaart, gezien door het gat in de envelop", "picfull": "De hele ansichtkaart: {p}",
  "hi": "Psst. Gluur eens door het gat. Waar denk je dat ik ben?",
- "label": "Waar is hij?", "ph": "Een plek of een land", "go": "Raden", "tap": "Dicht bij waar je tikte:", "none": "Daar is Germo nog nooit geweest. Probeer een andere naam.", "pick": "Kies eerst een plek uit de lijst.", "dup": "Die had je al geprobeerd.",
+ "label": "Waar is hij?", "ph": "Een plek of een land", "go": "Raden", "tap": "Dicht bij waar je tikte:", "none": "Daar is Germo nog nooit geweest. Hij kent alleen de plekken met een stip op de kaart.", "pick": "Kies eerst een plek uit de lijst.", "dup": "Die had je al geprobeerd.",
  "left": "Pogingen over: {n}", "tries": "Je pogingen",
  "dirs": ["noord", "noordoost", "oost", "zuidoost", "zuid", "zuidwest", "west", "noordwest"],
  "hot": [["Brr. Dat is bijna de andere kant van de planeet.", "Op zo'n reis wordt zelfs mijn boterham oud."], ["Frisjes. Twee films en een dutje verderop.", "Verkeerde hoek van de wereld, maar wel lekker zeker."], ["Het wordt zachter. Je jas mag open.", "Eén vlucht nog. Zo eentje met minipretzels."], ["Warm! Eén lange treinreis en je bent er.", "Je bent dichtbij. Ik ben al aan het opruimen."], ["Heet! Als ik nies, hoor je het.", "Zo dichtbij dat mijn blaadje trilde."]],
@@ -21,7 +21,7 @@ UI = {
  "more": "Nog een kaart spelen", "back": "Terug naar de kaart van vandaag", "all": "Toon ze allemaal",
  "album": "Eerdere kaarten", "album_p": "Eén voor elke dag tot nu toe. De dichte wachten nog op je.",
  "app_t": "Wie is Germo eigenlijk?", "app_p": "Hij woont in Tanetto, een gratis app. Daar kies je een paar kleine doelen voor jezelf. Vink je ze af, dan pakt hij zijn koffer en schrijft hij je vanaf een nieuwe plek.",
- "how_t": "Zo werkt het", "how": ["Gluur door het gat in de envelop en raad de plek. Typ een plek of een land, of tik op de kaart.", "Bij elke misser gaat de envelop een stukje verder open en zie je hoe ver je ernaast zat en welke kant je op moet.", "Germo helpt ook: eerst een briefje, dan de tijd op zijn horloge, dan de postzegel.", "Iedereen krijgt dezelfde kaart, en om middernacht bij jou thuis komt er een nieuwe.", "Geen account en geen cookies. Je resultaten blijven alleen op dit apparaat."],
+ "how_t": "Zo werkt het", "how": ["Gluur door het gat in de envelop en raad de plek. Typ een plek of een land, of tik op de kaart.", "Bij elke misser gaat de envelop een stukje verder open en zie je hoe ver je ernaast zat en welke kant je op moet.", "Germo helpt ook: eerst een briefje, dan de tijd op zijn horloge, dan de postzegel.", "Iedereen krijgt dezelfde kaart, en om middernacht bij jou thuis komt er een nieuwe.", "Geen account en geen cookies. Je gokken en je reeks blijven op dit apparaat. We tellen bezoeken, begonnen en afgeronde spellen en gedeelde resultaten, zonder te weten wie je bent."],
  "nojs": "Dit spel heeft JavaScript nodig. Zet het aan en de kaart verschijnt hier.", "err": "De kaart zit vast bij de post. Controleer je verbinding en probeer het nog eens.", "retry": "Nog eens proberen",
 }
 P = """
@@ -46,8 +46,8 @@ hawaii|Hawaï|De berg lekt. Iedereen zegt ‘aloha’ en gaat gewoon door.|Het e
 galapagos|Galapagoseilanden|Vanochtend ingehaald door een schildpad. Hij had wel een voorsprong.|Sommige vogels dansen hier om hun poten te laten zien. Hoe blauwer, hoe meer indruk.
 machupicchu|Machu Picchu|Ik kwam buiten adem aan. Een lama bekeek me van top tot teen en kauwde verder.|De Inca's sneden de stenen zo precies dat ze zonder cement blijven staan.
 uyuni|Salar de Uyuni|Ik weet niet meer wat boven is. Mijn friet is wel perfect gezouten.|De grootste zoutvlakte ter wereld is zo vlak dat satellieten er hun instrumenten mee afstellen.
-patagonia|Patagonië|De wind nam mijn hoed mee. Daarna kwam hij terug voor de kruimels.|Een gletsjer hier, de Perito Moreno, schuift tot twee meter per dag op.
-moai|Paaseiland|Vijftien bewoners en niemand zei hallo. Prachtige neuzen wel.|Bijna alle beelden staan met hun rug naar zee: ze waakten over de dorpen.
+patagonia|Patagonië|De wind nam mijn hoed mee. Daarna kwam hij terug voor de kruimels.|Het ijs van de Perito Moreno hier stroomt tot twee meter per dag.
+moai|Paaseiland|Ik heb vijftien keer hallo gezegd. Niemand keek om. Stilstaan is hier een serieuze zaak.|Bijna alle beelden staan met hun rug naar zee: ze waakten over de dorpen.
 antarctica|Antarctica|Iedereen is hier in smoking. Ik ben als groente gekomen.|Keizerspinguïnvaders houden het ei zo'n twee maanden warm op hun poten.
 amazonia|Amazoneregenwoud|Ik dreef voorbij op een blad zo groot als een tafel. Beste plek ooit.|Ongeveer een op de tien bekende soorten op aarde leeft hier.
 amsterdam|Amsterdam|De huizen leunen voorover om mee te lezen. De fietsen remmen niet.|De haken boven aan de huizen zijn voor meubels: de trappen zijn te smal.
@@ -84,9 +84,9 @@ kyoto|Kyoto|Ik liep door een poort. Toen nog door negenhonderd. Ik ben er nog st
 lencois|Lençóis Maranhenses|Het is een woestijn, maar ik mis mijn zwembroek. Lang verhaal.|De naam betekent ‘beddenlakens’. Regen vult de lagunes, en er zwemmen zelfs vissen in.
 london|Londen|Het regende, toen scheen de zon, toen zei ik sorry tegen een lantaarnpaal.|De Big Ben is niet de toren. Het is de klok die erin hangt.
 montsaintmichel|Mont Saint-Michel|Ik kwam over land en ga weg over zee. Ik heb me niet verroerd.|Het getij is hier een van de sterkste van Europa: het water kan tot 14 meter stijgen.
-moskva|Moskou|De daken lijken wel ijsjes. Het is te koud om te proeven.|De Basiliuskathedraal is negen kerken in één, en geen koepel is hetzelfde.
+moskva|Moskou|De daken lijken wel ijsjes. Het is te koud om te proeven.|De Basiliuskathedraal begon als negen kerken op één fundament, en geen koepel is hetzelfde.
 neuschwanstein|Slot Neuschwanstein|De koning die dit bouwde was erg verlegen. Met de ramen ging hij wel los.|Koning Ludwig II bracht maar 172 dagen door in zijn droomkasteel.
-newyork|New York|Een eekhoorn verkocht me mijn eigen broodje. De stad slaapt nooit, en hij ook niet.|Central Park lijkt natuur, maar het is helemaal aangelegd, de meren ook.
+newyork|New York|Een eekhoorn verkocht me mijn eigen broodje. De stad slaapt nooit, en hij ook niet.|Central Park lijkt natuur, maar bijna alles is aangelegd, de meren ook. De grote rotsen waren er al.
 pamukkale|Pamukkale|Het lijkt sneeuw en het is een warm bad. Ik ga hier nooit meer weg.|De naam betekent ‘katoenen kasteel’. Het wit is kalk uit de warmwaterbronnen.
 paris|Parijs|Ik at iets met veel boter en nu heb ik meningen over film.|In de zomer zet het ijzer uit, en de Eiffeltoren kan tot 15 centimeter groeien.
 piter|Sint-Petersburg|Het is elf uur 's avonds en klaarlichte dag. Mijn pyjama snapt er niets van.|Op zomernachten gaan de bruggen open voor de schepen. Sta je aan de verkeerde kant, dan wacht je.
