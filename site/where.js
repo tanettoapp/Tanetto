@@ -4,7 +4,7 @@
 (function () {
   var d = document, $ = function (i) { return d.getElementById(i); }, game = $("game"), D, U, P, today, cur, more = false, lap, place, st, K = "tanetto_where", TRIES = 5;
   var lang = d.documentElement.lang, calm = matchMedia("(prefers-reduced-motion:reduce)"), chosen = -1, active = -1, shown = [], img, S = 0, busy = 0, clock, count = window.tanettoCount || function () {};
-  var miles = /^en-(US|GB|LR)$/i.test(navigator.language || ""), nf = new Intl.NumberFormat(lang);
+  var miles = /^en-(US|GB|LR)$/i.test(navigator.language || ""), loc = (navigator.language || "").slice(0, 2) === lang.slice(0, 2) && lang.length < 3 ? navigator.language : lang, nf = new Intl.NumberFormat(loc);
   var IC = ["M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5", "M7 18h10a4 4 0 0 0 .6-7.9A6 6 0 0 0 6 11.200A3.500 3.500 0 0 0 7 18z",
     "M9 19h8a3.500 3.500 0 0 0 .4-7A5 5 0 0 0 8 13a3 3 0 0 0 1 6zM5 10a4 4 0 0 1 6-3.400M8 2.500v1.500M2.500 9H4M3.800 4.300l1.100 1.100", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800",
     "M12 21a6.500 6.500 0 0 0 6.500-6.500c0-4.500-3.500-6-4-11.500-3 1.500-4.500 4.500-4 7.500-1-.3-1.800-1.200-2-2.500-2 2-3 4-3 6.500A6.500 6.500 0 0 0 12 21z", "M3 6h18v12H3zM3 7l9 7 9-7"];
@@ -117,7 +117,7 @@
       li.addEventListener("click", function () { choose(p.i); $("go").focus({ preventScroll: true }); });
       ul.appendChild(li);
     });
-    ul.hidden = !shown.length; $("q").setAttribute("aria-expanded", String(!!shown.length));
+    ul.hidden = !shown.length; $("q").setAttribute("aria-expanded", String(!!shown.length)); if (shown.length) ul.scrollIntoView({ block: "nearest" });
     msg($("q").value.trim() && !shown.length ? U.none : "");
   }
   function move(k) {
@@ -148,7 +148,7 @@
     var o = [], c = place.c, h, time;
     if (miss || day.p) o.push(note("n", U.note, place.clue));
     if (miss > 1) {
-      try { time = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit", timeZone: place.z }).format(new Date()); h = +new Intl.DateTimeFormat("en", { hour: "numeric", hourCycle: "h23", timeZone: place.z }).format(new Date()); } catch (e) { time = ""; }
+      try { time = new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit", timeZone: place.z }).format(new Date()); h = +new Intl.DateTimeFormat("en", { hour: "numeric", hourCycle: "h23", timeZone: place.z }).format(new Date()); } catch (e) { time = ""; }
       if (time) o.push(note("t", U.time, f(h >= 7 && h < 22 ? U.day : U.night, { t: time })));
     }
     if (miss > 3) o.push(note("s", U.stamp, f(U.stamp_b, { c: c })));
@@ -197,7 +197,7 @@
       var o = st.days[n] || {}, li = el("li"), bt = el("button", o.d ? "pc" : "env"), p = P[indexOf(n)];
       bt.type = "button"; if (n === cur) bt.setAttribute("aria-current", "true");
       if (o.d) { var im = el("img"); im.loading = "lazy"; im.width = 960; im.height = 640; im.alt = ""; im.src = "site/img/where/" + p.f + ".webp"; bt.appendChild(im); bt.appendChild(el("span", "", "#" + n + " " + p.n)); }
-      else { bt.appendChild(el("i")); bt.appendChild(el("span", "", f(U.no, { n: n }))); }
+      else { bt.appendChild(el("i")); bt.appendChild(el("span", "", "#" + n)); bt.setAttribute("aria-label", f(U.no, { n: n })); }
       bt.addEventListener("click", go.bind(null, n)); li.appendChild(bt); ul.appendChild(li);
     }
     $("alb").hidden = today < 2; $("all").hidden = from === 1;

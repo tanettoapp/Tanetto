@@ -26,6 +26,7 @@ for g in t["objects"]["land"]["geometries"]: polys += [g["arcs"]] if g["type"] =
 out = []
 for po in polys:
     r = ring(po[0]); shifts = [0]
+    if any(abs(a[0] - b[0]) > 300 for a, b in zip(r, r[1:])) and r[0][1] > -60: r = [(x + 360 if x < -100 else x, y) for x, y in r]
     if max(x for x, _ in r) < -168: shifts = [360]
     if min(x for x, _ in r) < -179 and max(x for x, _ in r) > 179: shifts = [0, 360]
     for s in shifts:
