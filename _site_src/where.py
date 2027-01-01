@@ -28,12 +28,18 @@ COUNTRIES = json.load(open(os.path.join(HERE, "where_countries.json"), encoding=
 COUNTRIES["ko"].update(AU="호주", AQ="남극", KR="한국")
 COUNTRIES["tr"]["US"] = "ABD"
 ALIAS = {"US": "usa|america", "GB": "uk|england|great britain", "NL": "holland", "TR": "turkey", "KR": "korea"}
+NEAR = {"pyramids": "cairo", "machupicchu": "cusco|cuzco", "moai": "rapa nui", "matterhorn": "zermatt|cervino", "petra": "wadi musa", "greatwall": "beijing|peking",
+        "fuji": "fujisan", "angkor": "siem reap", "reef": "cairns|queensland", "patagonia": "torres del paine|fitz roy", "tajmahal": "agra",
+        "titicaca": "puno|uros", "chichenitza": "yucatan", "tenerife": "canary islands|teide", "tatry": "zakopane|morskie oko", "bodensee": "lindau", "piter": "petersburg",
+        "sahara": "merzouga", "fjords": "norwegian fjords|geiranger", "iceland": "kirkjufell", "safari": "kilimanjaro|savanna", "tokyo": "skytree", "provence": "valensole",
+        "hawaii": "kilauea|big island", "banff": "moraine lake|alberta", "jeju": "seongsan", "busan": "gamcheon", "grandcanyon": "arizona", "highlands": "scotland"}
 LAND = open(os.path.join(HERE, "where_land.txt")).read()
 SEED, LAPS = 20270104, 3
 # days 1-14: the pile of past postcards at the launch; days 15-28: the first two weeks
 FIRST = ["london", "petra", "rio", "fuji", "banff", "pyramids", "angkor", "paris", "sydney", "krakow", "galapagos", "jeju", "granada", "titicaca",
          "venezia", "safari", "kyoto", "moai", "kapadokya", "newyork", "antarctica", "barcelona", "iguacu", "highlands", "maldives", "moskva", "uyuni", "santorini"]
 _T = {}
+assert set(NEAR) <= set(IDS)
 
 
 def texts(code):
@@ -98,7 +104,7 @@ def data(code):
     cal = bytes(v ^ (((i * 73 + 41) ^ ((i >> 2) * 29)) & 255) for i, v in enumerate(calendar()))
     ps = []
     for p, r, x in zip(PLACES, rows, en):
-        al = [x[1], country("en", p["cc"]), p["id"]] + [ALIAS[c] for c in p["cc"] if c in ALIAS] + (["scotland"] if p["id"] == "highlands" else [])
+        al = [x[1], country("en", p["cc"]), p["id"]] + [ALIAS[c] for c in p["cc"] if c in ALIAS] + ([NEAR[p["id"]]] if p["id"] in NEAR else [])
         ps.append([r[1], country(code, p["cc"]), p["lat"], p["lon"], p["tz"], *p["a"], *p["b"], scramble(r[2]), scramble(r[3]), scramble(pic(p["id"])), "|".join(al)])
     keys = "hi no pic picfull none pick dup left dirs hot note time night day stamp stamp_a stamp_b win bye lose was copied next".split()
     return {"u": {k: ui[k] for k in keys}, "s": base64.b64encode(cal).decode(), "p": ps}
