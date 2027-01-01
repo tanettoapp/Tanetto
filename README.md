@@ -11,6 +11,8 @@ Site served by GitHub Pages at https://tanetto.app (CNAME).
   84 places, one a day from 21/12/2026, 252 days of calendar already built, then it starts again. Never change `SEED`, `FIRST` or the order of
   `where_places.py` after the launch. After adding a place at the bottom, give it its texts in the 14 files of `where_t/`, its postcard, and extend
   the calendar only after the days already built. Previews: `python3 _site_src/where_images.py <local address>`.
+- `/who` and `/who-cat`, `/who-fox`, ...: the quiz "Which Tanetto are you?", English only (`_site_src/who.py`, its header explains the links; texts and checks in
+  `_site_src/who_texts.py`; `site/who.js`). Previews: `python3 _site_src/who_images.py <local address>`.
 - `/app/` the web app: built in the app repository with `python3 tools/build.py --out <dir>` and copied here
   (without privacy.html, elimina-account.html, licenses.html, which stay at the root). Never edit `app/index.html`
   by hand: its inline script has a CSP hash.
