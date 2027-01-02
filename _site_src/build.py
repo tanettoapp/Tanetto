@@ -1,4 +1,4 @@
-"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the daily geography game Postwhere (where.py), the press kit, sitemap.xml and robots.txt.
+"""Tanetto site: builds the 14 language pages, the 14 terms of use pages (terms.py), the free page "7 small steps" (week.py), the free page "tiny habit ideas" (habits.py), the free page "Missed a day?" (missed.py), the free page "A resolution that holds on rough days" (newyear.py), the daily geography game Postwhere (where.py), the quiz "Which Tanetto are you?" (who.py), the press kit, sitemap.xml and robots.txt.
 
 Run from the repository root:  python3 _site_src/build.py
 The home page (index.html, https://tanetto.app/) is the English page with canonical "/" (en.html too) and a tiny script (site/lang.js)
@@ -50,6 +50,7 @@ TRIPS = {
     "nl": [("amsterdam", "Amsterdam"), ("kinderdijk", "Kinderdijk"), ("keukenhof", "Keukenhof"), ("wadden", "Waddenzee")],
     "tr": [("istanbul", "İstanbul"), ("kapadokya", "Kapadokya"), ("pamukkale", "Pamukkale"), ("efes", "Efes")],
 }
+WHO = '<p class="small center"><a href="who">Which Tanetto are you? 7 questions, one minute</a></p>'  # the quiz is in English only
 SOCIAL = ["https://www.tiktok.com/@tanettoapp", "https://www.instagram.com/tanettoapp/"]
 
 
@@ -358,7 +359,7 @@ def page(code, root=False):
         tag = f'<span class="plus">Plus</span>' if plus else f'<span class="free">{e(t["free_tag"])}</span>'
         b.append(f'<li class="pet"><img src="site/img/pet-{p}.webp" width="120" height="120" loading="lazy" decoding="async" alt="">'
                  f'<h3>{D(p.capitalize())}</h3><p>{e(t["pets"][p])}</p>{tag}</li>')
-    b.append("</ul></section>")
+    b.append("</ul>" + (WHO if code == "en" else "") + "</section>")
     # plus
     b.append(f'<section class="sec wrap" aria-labelledby="plus-t"><div class="clay plusbox"><div><p class="eyebrow gold">{D(t["plus_eyebrow"])}</p><h2 id="plus-t">{D(t["plus_title"])}</h2>'
              f'<p>{e(t["plus_text"])}</p></div><ul class="ticks">' + "".join(f"<li>{icon('star')}<span>{e(p)}</span></li>" for p in t["plus_points"]) + "</ul></div></section>")
@@ -406,6 +407,8 @@ def main():
     import missed
     import newyear
     import where
+    import who
+    who.build(sys.modules[__name__])
     for code, (slug, *_r) in LANGS.items():
         html_, disp = page(code)
         thtml, tdisp = terms.page(code, sys.modules[__name__])
@@ -456,6 +459,7 @@ def main():
     galts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in where.alternates(sys.modules[__name__]))
     for c in LANGS:
         sm.append(f"<url><loc>{BASE}{where.slug(c, sys.modules[__name__])}</loc>{galts}</url>")
+    sm.append(f"<url><loc>{BASE}who</loc></url>")
     for u in (BASE + APP, BASE + "press-kit", BASE + "privacy.html"):
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")

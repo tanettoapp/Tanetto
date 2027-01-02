@@ -203,7 +203,7 @@ def page(code, b):
          f'<section class="sec" aria-labelledby="hw"><div class="clay"><h2 id="hw">{e(x["how_t"])}</h2><ol class="hb-how">' + "".join(f"<li><span>{e(s)}</span></li>" for s in x["how"]) + "</ol></div></section>",
          f'<section class="sec hb-app wh-app" aria-labelledby="ap"><div class="clay"><h2 id="ap">{e(x["app_t"])}</h2><img class="p" src="site/img/where/g-wave.webp" width="220" height="220" alt="" loading="lazy"><p>{e(x["app_p"])}</p>'
          f'<div><div class="cta">{b.badge(code, t, "where").replace("utm_medium%3Dweb", "utm_medium%3Dwhere")}<p class="note">{e(t["cta_note"])} {e(t["age_note"])}</p></div>'
-         f'<p class="web">{b.icon("arrow")}<a href="app/?src=where" data-ev="web-where">{e(t["web_link"])}</a></p></div></div></section></main>']
+         f'<p class="web">{b.icon("arrow")}<a href="app/?src=where" data-ev="web-where">{e(t["web_link"])}</a></p></div></div>{b.WHO if code == "en" else ""}</section></main>']
     featured = "".join(f'<a href="{u}" target="_blank" rel="noopener"><img src="site/img/badge-{f}.svg" width="{w}" height="{h}" alt="Featured on {n}"></a>'
                        for u, f, n, w, h in (("https://dle.directory", "dle-directory", "DLE.Directory", 227, 54), ("https://dles.games", "dles-games", "dles.games", 182, 55)))
     links = [b.habits_link(code), b.week_link(code), b.missed_link(code), b.newyear_link(code)]
