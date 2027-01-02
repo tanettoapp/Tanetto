@@ -94,7 +94,7 @@ def page(b, f=None):
                  '<div class="tk"><h1 class="big" id="h1" tabindex="-1">Which Tanetto <i>are you?</i></h1><p class="lead">Seven little creatures. One of them is you, sorry.</p>')
         start = "Find out"
     o += [f'<body{" data-f=" + chr(34) + f + chr(34) if f else ""} data-b="{BASE}"><a class="skip" href="#main">{e(t["skip"])}</a>', '<header class="top"><a href="./">Tanetto</a></header>', '<main id="main">',
-          f'<section id="intro">{intro}<button class="bt" type="button" id="start">{start}</button><button class="lk" type="button" id="known" hidden></button><p class="sm">7 questions, one minute, mildly insulting.</p>'
+          f'<section id="intro">{intro}<button class="bt" type="button" id="start">{start}</button><button class="lk" type="button" id="known" hidden></button><p class="sm">7 questions, one&nbsp;minute, mildly insulting.</p>'
           "<noscript><p class=\"lead\">The quiz needs JavaScript. Without it, you're a mystery.</p></noscript></div></section>",
           '<section id="quiz" hidden aria-label="Quiz"><div class="bar"><button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="num" aria-hidden="true"></p></div><ol class="dots" id="dots" aria-hidden="true">' + "<li></li>" * 7 + "</ol>"
           '<div class="host"><img id="host" alt="" width="400" height="400"></div><div class="tk" id="card"><h2 id="qt" tabindex="-1"></h2><p class="it" id="say" role="status" hidden></p></div><div id="ans" role="group" aria-labelledby="qt"></div></section>',
