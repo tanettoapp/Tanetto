@@ -18,7 +18,7 @@ button,a.bt{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;tou
 .skip{position:absolute;left:12px;top:-70px;z-index:9;background:var(--pa);color:var(--ink);padding:10px 16px;border-radius:12px}.skip:focus{top:12px}
 .top{position:relative;z-index:2;text-align:center;padding:10px 0 0}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--on);font-weight:800;font-size:1.3rem;letter-spacing:-.04em;text-decoration:none}
 main{position:relative;flex:1;width:min(480px,100% - 32px);margin-inline:auto;padding-bottom:36px}
-main::before{content:"";position:absolute;z-index:-1;left:50%;top:-30px;width:min(620px,150vw);aspect-ratio:1;margin-left:calc(min(620px,150vw)/-2);border-radius:50%;background:var(--ci);transition:background-color .45s}
+main::before{content:"";position:absolute;z-index:-1;left:50%;top:-30px;width:min(620px,100vw);height:min(620px,150vw);margin-left:calc(min(620px,100vw)/-2);clip-path:circle(min(310px,75vw) at 50% 50%);background:var(--ci);transition:background-color .45s}
 body{position:relative;isolation:isolate;overflow-x:clip}
 /* the card held up by a Tanetto */
 .tk{position:relative;background:var(--pa);border-radius:22px;padding:24px 22px;box-shadow:0 22px 44px -14px rgba(34,19,79,.38),0 5px 12px rgba(34,19,79,.14)}
