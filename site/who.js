@@ -100,8 +100,8 @@
   function load(s) { return new Promise(function (y, n) { var i = new Image(); i.onload = function () { y(i); }; i.onerror = n; i.src = s; }); }
   function lines(g, s, w) { /* as few lines as possible, then as even as possible */
     var W = s.split(" "), best = null, n;
-    function cut(from, left) { if (left === 1) { var l = W.slice(from).join(" "), m = g.measureText(l).width; return m <= w ? [m, [l]] : null; }
-      var b = null; for (var i = from + 1; i <= W.length - left + 1; i++) { var h = W.slice(from, i).join(" "), q = g.measureText(h).width; if (q > w) break; var r = cut(i, left - 1); if (r && (!b || Math.max(q, r[0]) < b[0])) b = [Math.max(q, r[0]), [h].concat(r[1])]; } return b; }
+    function cut(from, left) { if (left === 1) { var l = W.slice(from).join(" "), m = g.measureText(l).width; return m <= w ? [(w - m) * (w - m), [l]] : null; }
+      var b = null; for (var i = from + 1; i <= W.length - left + 1; i++) { var h = W.slice(from, i).join(" "), q = g.measureText(h).width; if (q > w) break; var r = cut(i, left - 1), v = r && r[0] + (w - q) * (w - q); if (r && (!b || v < b[0])) b = [v, [h].concat(r[1])]; } return b; }
     for (n = 1; n < 5 && !best; n++) best = cut(0, n);
     return best && best[1];
   }
@@ -116,7 +116,7 @@
       var c = d.createElement("canvas"), g, a0 = C[p[0]], a1 = C[p[1]], z, l1, l2, x = 62, w = 956, pad = 58, foot = 118, lead = sq ? 64 : 76, ac = two ? "#5A3FB5" : a0[3];
       c.width = 1080; c.height = H; g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.textBaseline = "alphabetic";
       for (var most = 2; most < 6; most++) { /* big letters first, but a shorter joke on fewer lines beats a bigger one */
-        for (z = sq ? 92 : 118; z >= (most < 5 ? sq ? 78 : 98 : 50); z -= 2) { font(g, "800", z); l1 = lines(g, t[1][0], w - pad * 2); font(g, "Ds", z * 1.02); l2 = lines(g, t[1][1], w - pad * 2); if (l1 && l2 && l1.length + l2.length <= most) { most = 9; break; } }
+        for (z = sq ? 92 : 118; z >= (most === 2 && !sq ? 84 : most < 5 ? sq ? 78 : 98 : 50); z -= 2) { font(g, "800", z); l1 = lines(g, t[1][0], w - pad * 2); font(g, "Ds", z * 1.02); l2 = lines(g, t[1][1], w - pad * 2); if (l1 && l2 && l1.length + l2.length <= most) { most = 9; break; } }
       }
       var th = z * .98 * l1.length + z * 1.05 * l2.length + 16, ch = lead + th + foot + 34, by = sq ? 1006 : 1600, cy = by - ch, ground = sq ? 930 : 1500, mid = cy - (sq ? 190 : 250);
       /* ground: one color, or the two of them side by side */
