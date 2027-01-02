@@ -57,7 +57,7 @@
     s.forEach(function (v, i) { if (v > s[best] || (v === s[best] && last[i] > last[best])) best = i; });
     return D.t[best];
   }
-  function done() { me = result(); put(L, KEY, me); count("who-done-" + me); if (friend) count("who-pair"); show(true); }
+  function done() { me = result(); put(L, KEY, me); count("who-done-" + me, "who"); if (friend) count("who-pair"); show(true); }
 
   /* ---------- what you are, what you two are ---------- */
   function pairOf(a, b) { return D.p[a + "+" + b] ? [a, b] : [b, a]; }

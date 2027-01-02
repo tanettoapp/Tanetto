@@ -111,7 +111,7 @@ def page(b, f=None):
           "</main>",
           '<dialog id="dlg" aria-label="Your picture"><div class="seg"><button type="button" data-s="0" aria-pressed="true">Story</button><button type="button" data-s="1" aria-pressed="false">Square</button></div><img id="pic" alt=""><p class="sm" id="hold">Press and hold the picture to save it. Or just take a screenshot.</p>'
           '<div class="act"><button class="bt" type="button" id="psh">Share the picture</button><a class="bt two" id="psv" download="tanetto.jpg" style="grid-column:1/-1">Save the picture</a></div><button class="lk" type="button" id="pcl">Close</button></dialog>'
-          '<dialog id="lnk" aria-labelledby="lt"><h2 class="h" id="lt">Copy it <i>by hand.</i></h2><p class="t">This browser won\'t let us. Press and hold to copy.</p><textarea id="lx" readonly rows="5" aria-labelledby="lt"></textarea><button class="lk" type="button" id="lcl">Close</button></dialog>',
+          '<dialog id="lnk" aria-labelledby="lt"><h2 class="h" id="lt">Copy it <i>by hand.</i></h2><p class="t">This browser won\'t let us do it for you. Press and hold the text.</p><textarea id="lx" readonly rows="6" aria-labelledby="lt"></textarea><button class="lk" type="button" id="lcl">Close</button></dialog>',
           f'<footer><nav aria-label="{e(t["footer_label"])}"><ul><li><a href="./">What is Tanetto?</a></li><li><a href="where">{e(b.where_link("en")[1])}</a></li><li><a href="privacy.html?lang=en#privacy">{e(t["privacy"])}</a></li><li><a href="terms">{e(t["terms"])}</a></li></ul></nav>'
           f'<p>{e(t["made_by"])} {e(t["play_tm"])}</p></footer></body></html>']
     return "\n".join(o) + "\n"
