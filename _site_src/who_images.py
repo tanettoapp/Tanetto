@@ -12,8 +12,8 @@ HILL = '<svg class="g" width="1200" height="130" viewBox="0 0 1200 130" aria-hid
 
 def doc(f):
     if not f:
-        body = ('<body style="--l:220px;--t:-70px">' + HILL + '<img src="/site/img/who/crowd.webp" style="position:absolute;left:230px;top:22px;width:740px"><div class="c" style="left:130px;top:360px;width:940px;padding:34px 20px 40px;text-align:center">'
-                '<div class="b" style="font-size:92px">Which Tanetto <span class="s" style="font-size:96px">are you?</span></div><div class="f" style="margin-top:16px">7 questions, 45 seconds, mildly insulting</div></div>')
+        body = ('<body style="--l:220px;--t:-70px">' + HILL + '<img src="/site/img/who/crowd.webp" style="position:absolute;left:230px;top:22px;width:740px"><div class="c" style="left:90px;top:360px;width:1020px;padding:34px 20px 40px;text-align:center">'
+                '<div class="b" style="font-size:88px">Which Tanetto <span class="s" style="font-size:91px">are you?</span></div><div class="f" style="margin-top:16px">7 questions, 45 seconds, mildly insulting</div></div>')
     else:
         r, (c, b) = w.R[f], who.BODY[f + "-a"]
         from PIL import Image

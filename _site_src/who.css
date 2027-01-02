@@ -31,7 +31,7 @@ body{position:relative;isolation:isolate;overflow-x:clip}
 .sm{text-wrap:balance;font-size:.95rem;line-height:1.4;color:#5A4E79}
 /* start */
 .crowd{width:100%;height:auto;margin:0 auto -10%}
-.peek{display:block;height:clamp(200px,33vh,270px);width:auto;max-width:none;margin:0 auto -58px;position:relative;left:50%}
+.peek{display:block;height:clamp(200px,33vh,270px);width:auto;max-width:none;margin:0 0 -58px;position:relative;left:50%}
 #intro .bt{width:100%;margin-top:20px}#intro .sm{text-align:center;margin-top:12px}#intro .lk{display:block;width:100%;margin-top:4px}
 /* questions */
 .bar{display:flex;align-items:center;gap:6px;height:44px;margin:-44px 0 0;position:relative;z-index:3;color:var(--on)}.bar button{width:44px;height:44px;margin-left:-8px;border:0;background:none;display:grid;place-items:center;border-radius:50%}.bar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.bar p{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
