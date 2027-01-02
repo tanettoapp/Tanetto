@@ -19,6 +19,9 @@ Site served by GitHub Pages at https://tanetto.app (CNAME).
 - `privacy.html`, `elimina-account.html`, `licenses.html`, `fb.js`: from the same app build, at the root.
   The copies here were corrected by hand in 11/2026 (privacy facts of 1.0.11, link to `/terms`, CSP and referrer metas
   with the hash of the inline script): the app build must produce the same before it replaces them.
+  Only the site has (never lose them in a sync from the app; the app's own copies should take them too): in `privacy.html` the paragraph on the website
+  statistics (GoatCounter, Postwhere, the quiz `/who`; the quiz part comes back with `python3 _site_src/privacy_quiz.py`, which also renews the CSP hash);
+  in `licenses.html` Bricolage Grotesque and DM Serif Display, used by `/who`.
 - `sw.js` at the root only removes the old service worker of the app that used to live at `/`.
 - `get/` sends Android to Google Play (utm/src passed to the referrer) and iPhone to `/app/`; `play/*`, `m/` short links.
 - `app-ads.txt` must stay at the root, unchanged.

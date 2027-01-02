@@ -50,7 +50,7 @@ TRIPS = {
     "nl": [("amsterdam", "Amsterdam"), ("kinderdijk", "Kinderdijk"), ("keukenhof", "Keukenhof"), ("wadden", "Waddenzee")],
     "tr": [("istanbul", "İstanbul"), ("kapadokya", "Kapadokya"), ("pamukkale", "Pamukkale"), ("efes", "Efes")],
 }
-WHO = '<p class="small center"><a href="who">Which Tanetto are you? 7 questions, 45 seconds</a></p>'  # the quiz is in English only
+WHO = '<p class="small center"><a href="who">Which Tanetto are you? 7 questions, one minute</a></p>'  # the quiz is in English only
 SOCIAL = ["https://www.tiktok.com/@tanettoapp", "https://www.instagram.com/tanettoapp/"]
 
 

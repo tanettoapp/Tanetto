@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CSS = open(os.path.join(HERE, "who.css"), encoding="utf-8").read().replace("\n", "")
 TITLE = "Which Tanetto are you?"
-DESC = "7 questions, 45 seconds, mildly insulting. Then send it to your person and see what you two are together."
+DESC = "7 questions, one minute, mildly insulting. Then send it to your person and see what you two are together."
 SKY = '<path d="M21 4L10.500 14.500M21 4l-6.500 17-4-7.500L3 9.500z"/>'
 
 
@@ -54,7 +54,7 @@ def page(b, f=None):
     me = "who-" + f if f else "who"
     canon, og = BASE + me, f"{BASE}site/img/who/og{'-' + f if f else ''}.jpg"
     F = f.capitalize() if f else ""
-    title = f"I'm the {F}. Which Tanetto are you?" if f else TITLE + " 7 questions, 45 seconds"
+    title = f"I'm the {F}. Which Tanetto are you?" if f else TITLE + " 7 questions, one minute"
     desc = f"{w.R[f]['said']} {w.R[f]['truth']} Take the quiz and see what that makes the two of us." if f else DESC
     alt = f"{w.NAME[f]} behind a card: {w.R[f]['said']} {w.R[f]['truth']}" if f else "Seven little 3D creatures behind a card: Which Tanetto are you?"
     csp = b.head_common(t, "en", "", "", "", "", "")
@@ -79,9 +79,12 @@ def page(b, f=None):
     o += [f'<script src="site/t.js" defer data-p="{me}"></script><script src="site/who-data.js" defer></script><script src="site/who.js" defer></script>', "</head>"]
     flag = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4.500c5-3 8 3 14 0v9.500c-6 3-9-3-14 0z"/></svg>'
 
-    def act(k, label):
-        return (f'<div class="act" data-k="{k}"><button class="bt" type="button" data-do="send"><svg viewBox="0 0 24 24" aria-hidden="true">{SKY}</svg><span>{label}</span></button>'
-                '<button class="bt two" type="button" data-do="pic">Get the picture</button><button class="bt two" type="button" data-do="copy">Copy link</button></div><p class="ok" role="status"></p>')
+    def send(k, label):
+        return (f'<div class="act" data-k="{k}"><button class="bt" type="button" data-do="send"><svg viewBox="0 0 24 24" aria-hidden="true">{SKY}</svg><span>{label}</span></button></div><p class="ok" role="status"></p>')
+
+    def more(k):
+        return (f'<div class="act" data-k="{k}"><button class="bt two" type="button" data-do="pic">Get the picture</button>'
+                '<button class="bt two" type="button" data-do="copy">Copy link</button></div><p class="ok" role="status"></p>')
     if f:
         intro = (f'<img class="peek up" src="site/img/who/{f}-a.webp" {size(f + "-a.webp")} style="translate:{-100 * BODY[f + "-a"][0]:.1f}% 0" alt="{w.NAME[f]}" fetchpriority="high"><div class="tk drop"><h1 class="big" id="h1" tabindex="-1">Your friend is <i>the {F}.</i></h1>'
                  f'<p class="lead">{e(w.R[f]["said"])} {e(w.R[f]["truth"])} Now find out what you are, and what that makes the two of you.</p>')
@@ -91,23 +94,24 @@ def page(b, f=None):
                  '<div class="tk"><h1 class="big" id="h1" tabindex="-1">Which Tanetto <i>are you?</i></h1><p class="lead">Seven little creatures. One of them is you, sorry.</p>')
         start = "Find out"
     o += [f'<body{" data-f=" + chr(34) + f + chr(34) if f else ""} data-b="{BASE}"><a class="skip" href="#main">{e(t["skip"])}</a>', '<header class="top"><a href="./">Tanetto</a></header>', '<main id="main">',
-          f'<section id="intro">{intro}<button class="bt" type="button" id="start">{start}</button><button class="lk" type="button" id="known" hidden></button><p class="sm">7 questions, 45 seconds, mildly insulting.</p>'
+          f'<section id="intro">{intro}<button class="bt" type="button" id="start">{start}</button><button class="lk" type="button" id="known" hidden></button><p class="sm">7 questions, one minute, mildly insulting.</p>'
           "<noscript><p class=\"lead\">The quiz needs JavaScript. Without it, you're a mystery.</p></noscript></div></section>",
           '<section id="quiz" hidden aria-label="Quiz"><div class="bar"><button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="num" aria-hidden="true"></p></div><ol class="dots" id="dots" aria-hidden="true">' + "<li></li>" * 7 + "</ol>"
           '<div class="host"><img id="host" alt="" width="400" height="400"></div><div class="tk" id="card"><h2 id="qt" tabindex="-1"></h2><p class="it" id="say" role="status" hidden></p></div><div id="ans" role="group" aria-labelledby="qt"></div></section>',
           # the two together
-          f'<section id="pair" hidden><div class="hero pair" id="ph"></div><div class="tk tilt drop"><p class="who" id="pn"></p><h1 class="big" id="pj" tabindex="-1"></h1><p class="rule"><b>House rule</b><span id="pr"></span></p></div>'
-          f'<div class="tk sec"><p id="pw" class="t" style="margin:0"></p>{act("pair", "Send it back")}<button class="bt" type="button" id="mine" hidden>Which one am I?</button></div></section>',
+          f'<section id="pair" hidden><div class="hero pair" id="ph"></div><div class="tk tilt drop"><p class="who" id="pn"></p><h1 class="big" id="pj" tabindex="-1"></h1>{send("pair", "Send it back")}<button class="bt" type="button" id="mine" hidden>Which one am I?</button><p class="rule"><b>House rule</b><span id="pr"></span></p></div>'
+          f'<div class="tk sec"><p id="pw" class="t" style="margin:0"></p>{more("pair")}</div></section>',
           # your own
-          '<section id="own" hidden><div class="hero" id="oh"></div><div class="tk tilt drop"><p class="who" id="on"></p><h1 class="big" id="oj" tabindex="-1"></h1></div>'
-          f'<div class="tk sec"><div class="roast" id="ro"></div><dl class="fl"><div class="r"><dt>{flag}<span class="sr">Red flag</span></dt><dd id="fr"></dd></div><div class="g"><dt>{flag}<span class="sr">Green flag</span></dt><dd id="fg"></dd></div></dl></div>'
-          f'<div class="tk sec"><h2 class="h" id="sh"></h2><p class="t" id="sp"></p>{act("own", "Send it to them")}</div>'
+          f'<section id="own" hidden><div class="hero" id="oh"></div><div class="tk tilt drop"><p class="who" id="on"></p><h1 class="big" id="oj" tabindex="-1"></h1><div id="os">{send("own", "Send it to a friend")}</div></div>'
+          f'<div class="tk sec"><div class="roast" id="ro"></div><dl class="fl"><div class="r"><dt><i>{flag}</i>Red flag</dt><dd id="fr"></dd></div><div class="g"><dt><i>{flag}</i>Green flag</dt><dd id="fg"></dd></div></dl></div>'
+          f'<div class="tk sec"><h2 class="h" id="sh"></h2><p class="t" id="sp"></p>{send("own", "Send it to them")}{more("own")}</div>'
           '<div class="tk sec hab"><h2 class="h" id="hh"></h2><p id="ha"></p></div>'
           f'<div class="tk sec app"><h2 class="h" id="ah"></h2><p class="t" id="ap"></p>{b.badge("en", t, "who").replace("utm_medium%3Dweb", "utm_medium%3Dwho")}<p class="sm">{e(t["cta_note"])} {e(t["age_note"])}</p>'
           f'<p class="web"><a href="app/?src=who" data-ev="web-who">{e(t["web_link"])}</a></p></div><button class="lk" type="button" id="again">Take it again and lie less</button></section>',
           "</main>",
-          '<dialog id="dlg" aria-label="Your picture"><div class="seg"><button type="button" data-s="0" aria-pressed="true">Story</button><button type="button" data-s="1" aria-pressed="false">Square</button></div><img id="pic" alt=""><p class="sm" id="hold">Press and hold the picture to save it.</p>'
-          '<div class="act"><button class="bt" type="button" id="psh">Share the picture</button><a class="bt two" id="psv" download="tanetto.jpg" style="grid-column:1/-1">Save the picture</a></div><button class="lk" type="button" id="pcl">Close</button></dialog>',
+          '<dialog id="dlg" aria-label="Your picture"><div class="seg"><button type="button" data-s="0" aria-pressed="true">Story</button><button type="button" data-s="1" aria-pressed="false">Square</button></div><img id="pic" alt=""><p class="sm" id="hold">Press and hold the picture to save it. Or just take a screenshot.</p>'
+          '<div class="act"><button class="bt" type="button" id="psh">Share the picture</button><a class="bt two" id="psv" download="tanetto.jpg" style="grid-column:1/-1">Save the picture</a></div><button class="lk" type="button" id="pcl">Close</button></dialog>'
+          '<dialog id="lnk" aria-labelledby="lt"><h2 class="h" id="lt">Copy it <i>by hand.</i></h2><p class="t">This browser won\'t let us. Press and hold to copy.</p><textarea id="lx" readonly rows="5" aria-labelledby="lt"></textarea><button class="lk" type="button" id="lcl">Close</button></dialog>',
           f'<footer><nav aria-label="{e(t["footer_label"])}"><ul><li><a href="./">What is Tanetto?</a></li><li><a href="where">{e(b.where_link("en")[1])}</a></li><li><a href="privacy.html?lang=en#privacy">{e(t["privacy"])}</a></li><li><a href="terms">{e(t["terms"])}</a></li></ul></nav>'
           f'<p>{e(t["made_by"])} {e(t["play_tm"])}</p></footer></body></html>']
     return "\n".join(o) + "\n"

@@ -6,6 +6,8 @@
   var base = B.getAttribute("data-b"), count = window.tanettoCount || function () {}, VIEWS = ["intro", "quiz", "pair", "own"];
   var me = null, friend = null, step = 0, picks = [], lock = 0, pics = {}, shot = ["own", 0], turn = 0, since = 0;
   if (!D) return;
+  var at = /^#([a-z]+)(?:\+([a-z]+))?$/i.exec(location.hash); /* /who#cat is /who-cat */
+  if (at && !B.hasAttribute("data-f") && D.t.indexOf(at[1].toLowerCase()) >= 0) { location.replace("who-" + at[1].toLowerCase() + (at[2] ? "#" + at[2].toLowerCase() : "")); return; }
   var C = { /* ground, circle, hill, words */
     sprout: ["#FFD35A", "#FFE592", "#F7B733", "#2C7A45"], otter: ["#86E0C0", "#B4F0DB", "#46BF95", "#8A4B2E"], firefly: ["#2E1F63", "#4A3494", "#22154F", "#5B3FC4"], cat: ["#FF8A7A", "#FFAFA3", "#E85F50", "#B5352A"],
     fox: ["#A691FF", "#C6B9FF", "#8466EE", "#B8430F"], penguin: ["#FF9DBB", "#FFC2D5", "#F0718F", "#B32655"], dragon: ["#FFAE73", "#FFCDA6", "#EE8740", "#0F766E"] };
@@ -77,7 +79,7 @@
     var t = texts("pair"), p = t[3];
     $("pn").textContent = t[2]; joke($("pj"), t[1][0], t[1][1]); $("pr").textContent = t[1][2];
     $("pw").textContent = !me ? "These two took the quiz. It explains a lot." : me === friend ? "You're both the " + cap(me) + ". Nobody else should have to sit between you." : "You're the " + cap(me) + ". Your friend is the " + cap(friend) + ". They should probably know."; 
-    $("pair").querySelector(".act").hidden = !me; $("mine").hidden = !!me;
+    [].forEach.call($("pair").querySelectorAll(".act"), function (x) { x.hidden = !me; }); $("mine").hidden = !!me;
   }
   function show(fresh) {
     var two = !!friend, r = D.r[me], n = D.n[me]; pics = {}; color(me);
@@ -90,7 +92,7 @@
     joke($("ah"), "Your " + cap(me), "lives here.");
     $("ap").textContent = n + " is one of seven companions in Tanetto, a cozy app for tiny habits. You drink a glass of water, " + GIFT[me] + ". " +
       (D.x.indexOf(me) < 0 ? n + " is free, and so is the app." : n + " comes with Tanetto Plus, the optional subscription. Germo, Ondi and Lumi are free.");
-    if (two) showPair();
+    $("os").hidden = two; if (two) showPair();
     view(two ? ["pair", "own"] : ["own"], two ? $("pj") : $("oj"));
     put(SS, KEY, path(two ? "pair" : "own")); try { history.replaceState(null, "", path(two ? "pair" : "own")); } catch (e) { /* in a frame */ }
     setTimeout(function () { ready("own"); if (two) ready("pair"); }, fresh ? 700 : 100);
@@ -141,32 +143,34 @@
   }
   function ready(k) { return pics[k] || (pics[k] = Promise.all([draw(k, 0), draw(k, 1)]).then(function (a) { pics[k].v = a; return a; }, function () { delete pics[k]; })); }
 
-  /* ---------- share: the phone's own sheet with the picture; if it is not allowed here, copy ---------- */
+  /* ---------- share: the phone's own sheet; if it is not allowed here, copy; if that is not allowed either, show the words ---------- */
   function can(f) { try { return !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { return false; } }
-  function told(k, s) { var o = $(k).querySelector(".ok"); o.textContent = ""; setTimeout(function () { o.textContent = s; }, 30); }
-  function copy(s, k, msg) {
-    function old() { var a = d.createElement("textarea"), y = false, from = d.activeElement; a.value = s; a.readOnly = true; a.style.cssText = "position:fixed;top:0;opacity:0"; B.appendChild(a); a.select(); try { y = d.execCommand("copy"); } catch (e) { y = false; } a.remove(); if (from) from.focus({ preventScroll: true }); if (y) told(k, msg); else window.prompt("Copy this:", s); }
-    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { told(k, msg); }, old); else old();
+  function told(r, s) { var o = r.nextElementSibling; o.textContent = ""; setTimeout(function () { o.textContent = s; }, 30); }
+  function open(g) { if (!g.open) { if (g.showModal) g.showModal(); else g.setAttribute("open", ""); } }
+  function copy(s, r, msg) {
+    function old() { var a = d.createElement("textarea"), y = false, from = d.activeElement; a.value = s; a.readOnly = true; a.style.cssText = "position:fixed;top:0;opacity:0"; B.appendChild(a); a.select(); try { y = d.execCommand("copy"); } catch (e) { y = false; } a.remove(); if (from) from.focus({ preventScroll: true }); if (y) told(r, msg); else { $("lx").value = s; open($("lnk")); $("lx").focus(); $("lx").select(); } }
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { told(r, msg); }, old); else old();
   }
-  function send(k) {
-    var s = texts(k)[0] + "\n" + link(k), v = pics[k] && pics[k].v, f = v && v[1].file;
-    function plan() { count("who-copy"); copy(s, k, "Copied. Now paste it to your person."); }
+  function send(k, r) { /* words and link only: a picture attached would turn the message into a photo, without the tappable preview */
+    var s = texts(k)[0] + "\n" + link(k);
+    function plan() { count("who-copy"); copy(s, r, "Copied. Now paste it in their chat."); }
     if (!navigator.share) return plan();
-    navigator.share(can(f) ? { files: [f], text: s } : { text: s }).then(function () { count("who-share"); }, function (e) { if (!e || e.name !== "AbortError") plan(); });
+    navigator.share({ text: s }).then(function () { count("who-share"); }, function (e) { if (!e || e.name !== "AbortError") plan(); });
   }
   function picture(k, sq) {
     shot = [k, sq]; ready(k).then(function (v) {
-      if (!v) return; var g = $("dlg"), p = v[sq], w = texts(k); $("pic").src = p.url; $("pic").alt = w[2] + ". " + w[1][0] + " " + w[1][1]; $("psv").href = p.url; $("psv").download = p.file ? p.file.name : "tanetto.jpg"; $("psh").hidden = !can(p.file);
+      if (!v) return; var g = $("dlg"), p = v[sq], w = texts(k); $("pic").src = p.url; $("pic").alt = w[2] + ". " + w[1][0] + " " + w[1][1]; $("psv").href = p.url; $("psv").download = p.file ? p.file.name : "tanetto.jpg"; $("psh").hidden = !can(p.file); $("psv").hidden = !navigator.share && matchMedia("(pointer:coarse)").matches; /* in-app browsers block downloads: press and hold works */
       [].forEach.call(g.querySelectorAll("[data-s]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-s") === sq)); });
-      if (!g.open) { count("who-picture"); if (g.showModal) g.showModal(); else g.setAttribute("open", ""); }
+      if (!g.open) count("who-picture"); open(g);
     });
   }
-  function shut() { var g = $("dlg"); if (g.close) g.close(); else g.removeAttribute("open"); }
+  function shut(g) { if (g.close) g.close(); else g.removeAttribute("open"); }
   [].forEach.call(d.querySelectorAll(".act[data-k]"), function (r) {
     var k = r.getAttribute("data-k"); r.addEventListener("click", function (e) {
-      var b = e.target.closest("button"), w = b && b.getAttribute("data-do"); if (w === "send") send(k); else if (w === "pic") picture(k, 0); else if (w === "copy") { count("who-link"); copy(link(k), k, "Link copied."); } });
+      var b = e.target.closest("button"), w = b && b.getAttribute("data-do"); if (w === "send") send(k, r); else if (w === "pic") picture(k, 0); else if (w === "copy") { count("who-link"); copy(link(k), r, "Link copied. Paste it in their chat."); } });
   });
-  $("dlg").addEventListener("click", function (e) { var s = e.target.getAttribute("data-s"); if (s !== null) picture(shot[0], +s); else if (e.target === $("dlg") || e.target === $("pcl")) shut(); });
+  $("dlg").addEventListener("click", function (e) { var s = e.target.getAttribute("data-s"); if (s !== null) picture(shot[0], +s); else if (e.target === $("dlg") || e.target === $("pcl")) shut($("dlg")); });
+  $("lnk").addEventListener("click", function (e) { if (e.target === $("lnk") || e.target === $("lcl")) shut($("lnk")); });
   $("psh").addEventListener("click", function () { var v = pics[shot[0]].v[shot[1]]; navigator.share({ files: [v.file] }).then(function () { count("who-share"); }, function () { /* closed, or not allowed: the picture is still there to save */ }); });
   $("psv").addEventListener("click", function () { count("who-save"); });
 

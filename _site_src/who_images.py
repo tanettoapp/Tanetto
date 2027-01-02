@@ -13,14 +13,14 @@ HILL = '<svg class="g" width="1200" height="130" viewBox="0 0 1200 130" aria-hid
 def doc(f):
     if not f:
         body = ('<body style="--l:220px;--t:-70px">' + HILL + '<img src="/site/img/who/crowd.webp" style="position:absolute;left:230px;top:22px;width:740px"><div class="c" style="left:90px;top:360px;width:1020px;padding:34px 20px 40px;text-align:center">'
-                '<div class="b" style="font-size:88px">Which Tanetto <span class="s" style="font-size:91px">are you?</span></div><div class="f" style="margin-top:16px">7 questions, 45 seconds, mildly insulting</div></div>')
+                '<div class="b" style="font-size:88px">Which Tanetto <span class="s" style="font-size:91px">are you?</span></div><div class="f" style="margin-top:16px">7 questions, one minute, mildly insulting</div></div>')
     else:
         r, (c, b) = w.R[f], who.BODY[f + "-a"]
         from PIL import Image
         im = Image.open(os.path.join(ROOT, "site", "img", "who", f + "-a.webp"))
         W = min(440 / b, 560 * im.width / im.height)
         body = (f'<body style="--l:560px;--t:-60px">{HILL}<img src="/site/img/who/{f}-a.webp" style="position:absolute;max-width:none;width:{W:.0f}px;left:{940 - c * W:.0f}px;bottom:30px"><div class="c" style="left:52px;top:118px;width:654px;padding:44px 46px 40px">'
-                f'<span class="p">I\'m the {f.capitalize()}</span><div id="z" style="font-size:88px"><div class="b"><span>{r["said"]}</span></div><div class="s"><span>{r["truth"]}</span></div></div><div class="f">And you? What does that make us?</div></div>')
+                f'<span class="p">I\'m the {f.capitalize()}</span><div id="z" style="font-size:88px"><div class="b"><span>{r["said"]}</span></div><div class="s"><span>{r["truth"]}</span></div></div><div class="f">So what does that make us?</div></div>')
     return f'<!doctype html><html lang="en" data-c="{f or ""}"><meta charset="utf-8"><style>{CSS}</style>{body}</body></html>'
 
 
